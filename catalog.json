@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "released": "2026-12-25",
       "description": "Our tools for your assistant. Plan meals in Mealie, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
@@ -371,13 +371,13 @@
     "get": [
       {
         "id": "claude",
-        "title": "Claude: phone, web and desktop",
+        "title": "Claude: set up once (start here)",
         "steps": [
-          "On claude.ai in a browser: Customize > Plugins > Add > Add marketplace",
-          "Enter teranlong/family-tools",
-          "Install family-tools and turn on Sync automatically"
+          "Family: follow \"Set up your assistant\". It adds the Family tools connector.",
+          "The plugin adds ready-made routines and is optional: Customize > Plugins > Add > Add marketplace, then teranlong/family-tools."
         ],
-        "updates": "By itself. Check for updates forces it."
+        "updates": "By itself. Check for updates forces it.",
+        "link": "https://start.teranlong.com/assistant/"
       },
       {
         "id": "claude-code",
@@ -393,9 +393,9 @@
         "id": "gemini-app",
         "title": "Gemini app (Android assistant)",
         "steps": [
-          "On gemini.google.com add the connector as a custom app",
-          "Create a skill by uploading each SKILL.md",
-          "On the phone, pick the app with @"
+          "Ask Teran first: the connector needs your return address allowed.",
+          "Optional: create a skill by uploading each SKILL.md.",
+          "On the phone, pick the app with @."
         ],
         "updates": "Upload the files again after a change."
       },

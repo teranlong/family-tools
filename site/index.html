@@ -42,7 +42,7 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 </head>
 <body>
 <main>
-<h1>📦 family-tools 0.3.7</h1>
+<h1>📦 family-tools 0.3.8</h1>
 <div class="page on" id="map">
 <div class="box"><h3>Marketplace <b>family-tools</b><em>one per audience</em></h3><small>Added once</small><div class="box"><h3>Plugin <b>family-tools</b><em>one</em></h3><small>A new plugin is another install</small>
 <div class="box"><h3>Skills<em>many</em></h3><small>A new skill arrives by itself (Gemini: upload it)</small><p><button class="chip" data-card="s-grocery-order">🛒 Grocery order <small>optional</small></button><button class="chip" data-card="s-meal-planner">🍲 Meal planner</button><button class="chip" data-card="s-reel-to-routine">🏋️ Reel to routine <small>optional</small></button><button class="chip" data-card="s-setup-vault">🗂️ Personal vault</button><button class="chip" data-card="s-whats-inside">🗺️ What's inside</button></p></div>
@@ -64,9 +64,9 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 <details id="c-opengym"><summary><b>🏋️ openGym</b><span>Your training log: routines, workouts and body weight. Optional.</span></summary><p><small>Sign in</small> openGym’s own passkey, after an invite. On free Claude it needs the one connector slot.</p><p><small>Address</small> https://opengym.tail9df51c.ts.net/mcp</p></details>
 </div>
 <div class="page" id="get">
-<details><summary><b>Claude: phone, web and desktop</b></summary><ol><li>On claude.ai in a browser: Customize &gt; Plugins &gt; Add &gt; Add marketplace</li><li>Enter teranlong/family-tools</li><li>Install family-tools and turn on Sync automatically</li></ol><p><small>Updates</small> By itself. Check for updates forces it.</p></details>
+<details><summary><b>Claude: set up once (start here)</b></summary><ol><li>Family: follow &quot;Set up your assistant&quot;. It adds the Family tools connector.</li><li>The plugin adds ready-made routines and is optional: Customize &gt; Plugins &gt; Add &gt; Add marketplace, then teranlong/family-tools.</li></ol><p><small>Updates</small> By itself. Check for updates forces it.</p><p><a href="https://start.teranlong.com/assistant/">Set up your assistant</a></p></details>
 <details><summary><b>Claude Code only</b></summary><ol><li>/plugin marketplace add teranlong/family-tools</li><li>/plugin install family-tools@family-tools</li><li>/plugin &gt; Marketplaces: turn on auto-update (off by default)</li></ol><p><small>Updates</small> At start-up, once auto-update is on.</p></details>
-<details><summary><b>Gemini app (Android assistant)</b></summary><ol><li>On gemini.google.com add the connector as a custom app</li><li>Create a skill by uploading each SKILL.md</li><li>On the phone, pick the app with @</li></ol><p><small>Updates</small> Upload the files again after a change.</p></details>
+<details><summary><b>Gemini app (Android assistant)</b></summary><ol><li>Ask Teran first: the connector needs your return address allowed.</li><li>Optional: create a skill by uploading each SKILL.md.</li><li>On the phone, pick the app with @.</li></ol><p><small>Updates</small> Upload the files again after a change.</p></details>
 <details><summary><b>Gemini CLI</b></summary><ol><li>gemini skills install https://github.com/teranlong/family-tools.git --path plugins/family-tools/skills</li></ol><p><small>Updates</small> Run it again.</p></details>
 </div>
 <div class="page" id="where">
