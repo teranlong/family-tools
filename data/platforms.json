@@ -108,7 +108,8 @@
         "lines": [
           "Plugins, then Add, then Add marketplace, then Add from a repository.",
           "Paste this and add it:",
-          "Open family-tools and tap Add."
+          "Open family-tools and tap Add. A warning that it is unchecked is expected: it is Teran’s.",
+          "Already added the Family tools connector before? Remove it first, or you get every tool twice."
         ]
       },
       {
