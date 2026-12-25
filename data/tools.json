@@ -16,11 +16,6 @@
       "about": "Add items to one store's list (for a weekly list follow get_workflow(\"shopping_list\"))."
     },
     {
-      "name": "choose_trip",
-      "access": "write",
-      "about": "Move a trip along (admin only): shortlist it, take it off the list (nothing is deleted), put it back, or choose it with one of its date windows as the family's trip."
-    },
-    {
       "name": "delete_meal_plan_entry",
       "access": "write",
       "about": "Remove a meal plan entry by its id (from get_meal_plan)."
@@ -34,11 +29,6 @@
       "name": "delete_shopping_items",
       "access": "write",
       "about": "Remove items from a shopping list by item id."
-    },
-    {
-      "name": "edit_trip",
-      "access": "write",
-      "about": "Change a trip idea, or add date windows to it (admin only)."
     },
     {
       "name": "get_kitchen_context",
@@ -131,16 +121,6 @@
       "about": "List all tags, categories and recipe tools (name and slug; slugs filter search_recipes), and which are unused."
     },
     {
-      "name": "list_trips",
-      "access": "read",
-      "about": "Family vacation planner: the trip ideas, their date windows and which one is chosen."
-    },
-    {
-      "name": "propose_trip",
-      "access": "write",
-      "about": "Add a new trip idea to the family vacation planner, labelled 'proposed by assistant'. date_windows: [{\"first_day\": \"2027-06-01\", \"last_day\": \"2027-06-05\"}]. photo_links are https links."
-    },
-    {
       "name": "remove_organizers",
       "access": "write",
       "about": "Remove tags, categories or recipe tools everywhere (recipes stay)."
@@ -171,9 +151,14 @@
       "about": "\"What can I make?\": recipes ranked by how little is missing, counting what the household keeps on hand plus have_now (what they have today, however they told you: a list, a photo of the fridge or a receipt you read, ...)."
     },
     {
-      "name": "trip_results",
+      "name": "trip_save",
+      "access": "write",
+      "about": "Propose a trip (no trip_id; anyone) or change one (admin). add_dates: \"YYYY-MM-DD/YYYY-MM-DD\". chosen needs window_id."
+    },
+    {
+      "name": "trips",
       "access": "read",
-      "about": "Family vacation planner results: how much each person wants each trip and who can go for each date window, by display name."
+      "about": "Family trips: the list, or with trip_id one trip with everyone's votes."
     },
     {
       "name": "update_kitchen",
