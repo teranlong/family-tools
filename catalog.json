@@ -5,9 +5,9 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "released": "2026-12-25",
-      "description": "Our tools for your assistant. Today: plan meals in Mealie and if a Kroger-family store is near you, fill a cart you approve first.",
+      "description": "Our tools for your assistant. Plan meals in Mealie, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
         "family-tools"
       ],
@@ -96,7 +96,7 @@
       "id": "family-tools",
       "title": "Family tools",
       "icon": "🍲",
-      "what": "The family's own tools. Today the kitchen: recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. More join it.",
+      "what": "The family's own tools. Recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. Family members can also see and suggest vacation ideas.",
       "signIn": "Google, then Allow. Groceries also need your own Kroger account, linked once.",
       "apps": [
         "Mealie",
