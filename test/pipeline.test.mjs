@@ -21,6 +21,11 @@ function copy (change, check) {
   }
 }
 
+test('connector setup steps are not copied here: link the setup page', () => {
+  for (const p of ['data/platforms.json', 'plugins/family-tools/skills/whats-inside/SKILL.md', 'README.md'])
+    assert.doesNotMatch(readFileSync(join(repo, p), 'utf8'), /add-custom-connector|Add custom connector|add the connector/i, p)
+})
+
 test('the sources are complete', () => assert.deepEqual(buildCatalog(repo).errors, []))
 
 test('a skill without its metadata is refused', () => copy(t => t.replace(/  icon:.*\n/, ''), root =>

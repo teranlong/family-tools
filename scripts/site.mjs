@@ -34,7 +34,7 @@ export function renderSite (catalog) {
   const connectors = catalog.connectors.map(c => card(`${esc(c.icon)} ${esc(c.title)}`, c.what,
     row('Sign in', c.signIn) + row('Address', c.url) +
     (c.tools.length ? card(`${c.tools.length} tools`, '', c.tools.map(t => `<p><code>${esc(t.name)}</code> <small>${esc(t.access)}</small><br>${esc(t.about)}</p>`).join('')) : ''), `c-${c.id}`))
-  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`))
+  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}${p.link ? `<p><a href="${esc(p.link)}">Set up your assistant</a></p>` : ''}`))
   const where = catalog.platforms.support.map(w => card(esc(w.what), '', row('Free', w.free) + row('Paid', w.paid) + `<p><a href="${esc(w.source)}">Source</a></p>`))
   return read(join(repo, 'scripts', 'site.template.html'))
     .replace('{{version}}', () => esc(catalog.plugins.map(p => `${p.name} ${p.version}`).join(', ')))

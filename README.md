@@ -35,7 +35,8 @@ The repo is **public** (since 2026-12-24), and so is the site the release workfl
 family list.
 
 ## Family members
-Today they need only the Family tools connector (`apps/mealie/help.md` in `teranlong/infrastructure`).
+They follow one page, [Set up your assistant](https://start.teranlong.com/assistant/), which is the only home for the connector steps (its source is
+`apps/family-help/help-assistant.md` in `teranlong/infrastructure`). Don't copy them here: link.
 
 ## Turning plugins on and off
 - claude.ai and desktop: **Customize > Plugins**, open the plugin, use its toggle. Its connector can be disconnected on the same page.
