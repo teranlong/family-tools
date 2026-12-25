@@ -1,12 +1,15 @@
 {
   "name": "family-tools",
-  "owner": { "name": "Teran" },
+  "owner": {
+    "name": "Teran"
+  },
   "description": "The family's assistant tools.",
   "plugins": [
     {
       "name": "family-tools",
       "source": "./plugins/family-tools",
-      "description": "Our tools for your assistant: meal planning and grocery carts, with more to come."
+      "description": "Our tools for your assistant: meal planning and grocery carts, with more to come.",
+      "homepage": "https://teranlong.github.io/family-tools/"
     }
   ]
 }
