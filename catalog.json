@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "released": "2026-12-25",
       "description": "Our tools for your assistant. Plan meals in Mealie, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
@@ -87,6 +87,22 @@
           "uses": [],
           "path": "plugins/family-tools/skills/setup-vault/SKILL.md",
           "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/setup-vault/SKILL.md"
+        },
+        {
+          "id": "whats-inside",
+          "title": "What's inside",
+          "icon": "🗺️",
+          "summary": "Say what the family tools can do and where to read about them.",
+          "when": "the user asks what you can do for the family, what is in family-tools, how to use it, or asks for the plugin X-ray.",
+          "example": "What can the family tools do?",
+          "needs": [
+            "family-tools"
+          ],
+          "optional": false,
+          "tools": [],
+          "uses": [],
+          "path": "plugins/family-tools/skills/whats-inside/SKILL.md",
+          "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/whats-inside/SKILL.md"
         }
       ]
     }
