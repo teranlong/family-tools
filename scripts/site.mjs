@@ -36,9 +36,10 @@ function renderSetup (catalog, connector) {
     if (step.copy) lines.splice(lines.length > 1 ? 2 : 1, 0, copy(step.copy))
     return `<div class="card"><h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}</div>`
   }).join('')
-  const extras = s.extras.map(x => card(esc(x.title), '', button(installLink(connector[x.connector]), 'Add to Claude') + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
+  const shut = (title, body) => `<details class="card"><summary>${title}</summary>${body}</details>`
+  const extras = s.extras.map(x => shut(esc(x.title), button(installLink(connector[x.connector]), 'Add to Claude') + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
   return `<p>${esc(s.intro)}</p>${steps}<button class="go wide" id="done">I have done this: show me what I have</button>
-<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>${extras}`
+${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>`)}${extras}`
 }
 
 export function renderSite (catalog) {
