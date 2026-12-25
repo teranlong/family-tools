@@ -11,8 +11,9 @@ this repo never runs anything. `README.md` is the home for install, updates and 
   there can break a skill here: check the skills that name it, in the same sitting.
 ## This repo is public
 Never add an email address, a person's name other than "Teran", or anything personal. Commit with the GitHub no-reply address;
-merge pull requests with `gh pr merge --squash --author-email 29243213+teranlong@users.noreply.github.com`, because a normal
-merge on GitHub records the account's own email.
+never use GitHub's merge button or
+`gh pr merge`, which record the account's own email. Once the checks pass, fast-forward instead:
+`git fetch && git rebase origin/main`, then `git push origin HEAD:main` (the pull request closes itself).
 
 ## Layers: where a new thing goes
 Split only with a direct reason; every extra install or sign-in is a step for family.
