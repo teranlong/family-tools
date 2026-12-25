@@ -86,12 +86,20 @@ const finish = () => {
   document.getElementById('ready').hidden = false
   show('map')
 }
+// Family Home shows this page inside the app. Claude's pages refuse to be framed, so there links must open outside; "done"
+// is passed up so the app ticks its own setup step, and #done opens on what you have for someone who already ticked it.
+const framed = window.parent !== window
+if (framed) for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener' }
 document.getElementById('done').addEventListener('click', () => {
   try { localStorage.setItem('setup', 'done') } catch {}
+  if (framed) window.parent.postMessage({ familyTools: 'done' }, '*')
   finish()
 })
 for (const tab of document.querySelectorAll('nav button')) tab.addEventListener('click', () => show(tab.dataset.page))
-for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied' }))
+// where the clipboard is blocked (some in-app views), the text is selected for a long press instead
+const select = b => { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = 'Press and hold' }
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => navigator.clipboard
+  ? navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied' }, () => select(b)) : select(b))
 for (const chip of document.querySelectorAll('.chip')) {
   chip.addEventListener('click', () => {
     show('inside')
@@ -100,7 +108,7 @@ for (const chip of document.querySelectorAll('.chip')) {
     card.scrollIntoView({ block: 'start' })
   })
 }
-if (done) finish()
+if (done || location.hash === '#done') finish()
 </script>
 </body>
 </html>
