@@ -33,16 +33,6 @@
   ],
   "get": [
     {
-      "id": "claude",
-      "title": "Claude: set up once (start here)",
-      "steps": [
-        "Family: follow \"Set up your assistant\". It adds the Family tools connector.",
-        "The plugin adds ready-made routines and is optional: Customize > Plugins > Add > Add marketplace, then teranlong/family-tools."
-      ],
-      "updates": "By itself. Check for updates forces it.",
-      "link": "https://start.teranlong.com/assistant/"
-    },
-    {
       "id": "claude-code",
       "title": "Claude Code only",
       "steps": [
@@ -102,5 +92,53 @@
       "paid": "same",
       "source": "https://support.google.com/gemini/answer/17209137"
     }
-  ]
+  ],
+  "setup": {
+    "intro": "Do this once, in a web browser signed in to Claude. Then it works in the Claude phone app too.",
+    "plugin": "family-tools",
+    "connector": "family-tools",
+    "steps": [
+      {
+        "title": "Add the plugin",
+        "link": {
+          "text": "Open Claude",
+          "url": "https://claude.ai/customize"
+        },
+        "copy": "teranlong/family-tools",
+        "lines": [
+          "Plugins, then Add, then Add marketplace, then Add from a repository.",
+          "Paste this and add it:",
+          "Open family-tools and tap Add."
+        ]
+      },
+      {
+        "title": "Connect",
+        "lines": [
+          "On Family tools, tap Connect.",
+          "Pick your family Google account and tap Allow."
+        ]
+      },
+      {
+        "title": "Try it",
+        "copy": "Plan four dinners for next week",
+        "lines": [
+          "Ask your assistant:"
+        ]
+      }
+    ],
+    "fallback": {
+      "text": "No way to add a plugin? Add just the connector",
+      "after": "then Connect and Allow."
+    },
+    "extras": [
+      {
+        "title": "Gym (openGym), if you use it",
+        "connector": "opengym",
+        "lines": [
+          "It is a second connector. Get your openGym invite first.",
+          "Add it, tap Connect, sign in, and tick what the assistant may see and change."
+        ]
+      }
+    ]
+  }
 }

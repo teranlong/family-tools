@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plugin X-ray</title>
+<title>Your assistant</title>
 <meta name="claude:search" content="A catalog of what our assistant plugin ships: its skills, its connector, how to get it and where it works. Tap a card to open it.">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#1f1d1a;--soft:#6d675e;--line:#e2ddd3;--accent:#0f6e62;--tint:#d9efe9}
@@ -29,7 +29,7 @@ details,.card{background:var(--card);border:1.5px solid var(--line);border-radiu
 summary{cursor:pointer}summary span{display:block;color:var(--soft)}
 ol{margin:0;padding-left:1.2em}li{margin:6px 0}
 footer{color:var(--soft);font-size:.8rem;margin-top:16px}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;background:none;color:var(--soft);font:inherit;font-size:.8rem;padding:8px 0 10px;cursor:pointer}
 nav button i{display:block;width:56px;margin:0 auto 2px;border-radius:16px;font-style:normal;font-size:1.1rem;line-height:28px}
 nav button[aria-selected=true]{color:var(--ink);font-weight:600}
@@ -38,12 +38,23 @@ small{color:var(--soft)}summary b{font-size:1.05rem}details p{margin:8px 0 0;ove
 .box{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;background:var(--card)}.box .box{background:var(--bg)}.box .box .box{background:var(--card)}.box .box .box .box{background:var(--bg)}.dashed{border-style:dashed}
 h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:400;background:var(--tint);border-radius:10px;padding:2px 8px;white-space:nowrap}.box p{margin:8px 0 0}
 .chip{font:inherit;font-size:.9rem;color:inherit;background:var(--tint);border:0;border-radius:20px;padding:6px 12px;margin:0 6px 6px 0;cursor:pointer}
+.card h3 i{font-style:normal;background:var(--tint);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.wide{width:100%;margin:4px 0 8px}.card p{margin:8px 0 0}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+.copy button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;padding:0 14px}
+#ready{background:var(--tint);border-radius:14px;padding:12px 16px;margin-bottom:10px}#ready[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-<h1>📦 {{version}}</h1>
-<div class="page on" id="map">
+<h1 id="title">Set up your assistant</h1>
+<div class="page on" id="setup">
+{{setup}}
+<h2>Other assistants</h2>
+{{get}}
+</div>
+<div class="page" id="map">
+<div id="ready" hidden><b>✓ Set up.</b> This is what your assistant has.</div>
 {{map}}
 </div>
 <div class="page" id="inside">
@@ -53,35 +64,43 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 <h2>Connectors (the tools)</h2>
 {{connectors}}
 </div>
-<div class="page" id="get">
-{{get}}
-</div>
-<div class="page" id="where">
-{{where}}
-</div>
+<p><small>{{version}}</small></p>
 </main>
 <nav role="tablist">
-<button role="tab" aria-selected="true" data-page="map"><i>🗺️</i>Ships</button>
-<button role="tab" aria-selected="false" data-page="inside"><i>📦</i>Inside</button>
-<button role="tab" aria-selected="false" data-page="get"><i>⬇️</i>Get it</button>
-<button role="tab" aria-selected="false" data-page="where"><i>📱</i>Where</button>
+<button role="tab" aria-selected="true" data-page="setup"><i>🤝</i>Set up</button>
+<button role="tab" aria-selected="false" data-page="map"><i>✨</i>You get</button>
+<button role="tab" aria-selected="false" data-page="inside"><i>📦</i>Details</button>
 </nav>
 <script>
-for (const tab of document.querySelectorAll('nav button')) {
-  tab.addEventListener('click', () => {
-    for (const t of document.querySelectorAll('nav button')) t.setAttribute('aria-selected', String(t === tab))
-    for (const p of document.querySelectorAll('.page')) p.classList.toggle('on', p.id === tab.dataset.page)
-    scrollTo(0, 0)
-  })
+const titles = { setup: 'Set up your assistant', map: 'What your assistant has', inside: 'Every skill and tool' }
+const show = id => {
+  for (const t of document.querySelectorAll('nav button')) t.setAttribute('aria-selected', String(t.dataset.page === id))
+  for (const p of document.querySelectorAll('.page')) p.classList.toggle('on', p.id === id)
+  document.getElementById('title').textContent = titles[id]
+  scrollTo(0, 0)
 }
+// Whether setup is done is the person's own word, remembered on this device: a web page cannot see their Claude account.
+let done = false
+try { done = localStorage.getItem('setup') === 'done' } catch {}
+const finish = () => {
+  document.getElementById('ready').hidden = false
+  show('map')
+}
+document.getElementById('done').addEventListener('click', () => {
+  try { localStorage.setItem('setup', 'done') } catch {}
+  finish()
+})
+for (const tab of document.querySelectorAll('nav button')) tab.addEventListener('click', () => show(tab.dataset.page))
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied' }))
 for (const chip of document.querySelectorAll('.chip')) {
   chip.addEventListener('click', () => {
-    document.querySelector('[data-page=inside]').click()
+    show('inside')
     const card = document.getElementById(chip.dataset.card)
     card.open = true
     card.scrollIntoView({ block: 'start' })
   })
 }
+if (done) finish()
 </script>
 </body>
 </html>

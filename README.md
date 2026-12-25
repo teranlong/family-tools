@@ -35,8 +35,8 @@ The repo is **public** (since 2026-12-24), and so is the site the release workfl
 family list.
 
 ## Family members
-They follow one page, [Set up your assistant](https://start.teranlong.com/assistant/), which is the only home for the connector steps (its source is
-`apps/family-help/help-assistant.md` in `teranlong/infrastructure`). Don't copy them here: link.
+They follow one page, the site's **Set up** tab (<https://teranlong.github.io/family-tools/>). It is the only home for setup
+steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to it and never copy it.
 
 ## Turning plugins on and off
 - claude.ai and desktop: **Customize > Plugins**, open the plugin, use its toggle. Its connector can be disconnected on the same page.

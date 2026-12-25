@@ -25,6 +25,22 @@ ${p.connectors.map(id => box(connector[id])).join('')}</div>`).join('')
 <div class="box dashed">${outside.map(c => `<p>${chip(`c-${c.id}`, `${esc(c.icon)} ${esc(c.title)}`)}<br><small>${esc(c.what)}</small></p>`).join('')}</div>`
 }
 
+// The setup steps: their one home. A link that opens Claude's "Add custom connector" filled in is built from the address.
+const installLink = c => `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(c.title)}&connectorUrl=${encodeURIComponent(c.url)}`
+const copy = text => `<p class="copy"><code>${esc(text)}</code><button data-copy="${esc(text)}">Copy</button></p>`
+const button = (url, text) => `<p><a class="go" href="${esc(url)}">${esc(text)}</a></p>`
+function renderSetup (catalog, connector) {
+  const s = catalog.platforms.setup
+  const steps = s.steps.map((step, n) => {
+    const lines = step.lines.map(l => `<p>${esc(l)}</p>`)
+    if (step.copy) lines.splice(lines.length > 1 ? 2 : 1, 0, copy(step.copy))
+    return `<div class="card"><h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}</div>`
+  }).join('')
+  const extras = s.extras.map(x => card(esc(x.title), '', button(installLink(connector[x.connector]), 'Add to Claude') + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
+  return `<p>${esc(s.intro)}</p>${steps}<button class="go wide" id="done">I have done this: show me what I have</button>
+<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>${extras}`
+}
+
 export function renderSite (catalog) {
   const connector = Object.fromEntries(catalog.connectors.map(c => [c.id, c]))
   const skills = catalog.plugins.flatMap(p => p.skills).map(s => card(
@@ -34,8 +50,7 @@ export function renderSite (catalog) {
   const connectors = catalog.connectors.map(c => card(`${esc(c.icon)} ${esc(c.title)}`, c.what,
     row('Sign in', c.signIn) + row('Address', c.url) +
     (c.tools.length ? card(`${c.tools.length} tools`, '', c.tools.map(t => `<p><code>${esc(t.name)}</code> <small>${esc(t.access)}</small><br>${esc(t.about)}</p>`).join('')) : ''), `c-${c.id}`))
-  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}${p.link ? `<p><a href="${esc(p.link)}">Set up your assistant</a></p>` : ''}`))
-  const where = catalog.platforms.support.map(w => card(esc(w.what), '', row('Free', w.free) + row('Paid', w.paid) + `<p><a href="${esc(w.source)}">Source</a></p>`))
+  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`))
   return read(join(repo, 'scripts', 'site.template.html'))
     .replace('{{version}}', () => esc(catalog.plugins.map(p => `${p.name} ${p.version}`).join(', ')))
     .replace('{{about}}', () => esc(catalog.plugins.map(p => p.description).join(' ')))
@@ -43,5 +58,5 @@ export function renderSite (catalog) {
     .replace('{{skills}}', () => skills.join('\n'))
     .replace('{{connectors}}', () => connectors.join('\n'))
     .replace('{{get}}', () => get.join('\n'))
-    .replace('{{where}}', () => where.join('\n'))
+    .replace('{{setup}}', () => renderSetup(catalog, connector))
 }
