@@ -18,6 +18,8 @@ export function frontmatter (text) {
     if (line === 'metadata:') { into = out.metadata = {}; continue }
     const m = line.match(/^( {2})?([a-z_-]+):\s*(.*?)\s*$/)
     if (!m || (!!m[1] !== (into !== out))) throw new Error(`front matter line not understood: ${line}`)
+    // Claude reads this as real YAML: unquoted, these end or change the value and the skill loads with no metadata at all.
+    if (!m[3].startsWith('"') && /: | #|:$|^[[\]{}&*!|>'%@`,?-]/.test(m[3])) throw new Error(`front matter ${m[2]}: put the value in "double quotes"`)
     into[m[2]] = m[3].startsWith('"') ? JSON.parse(m[3]) : m[3]
   }
   return out

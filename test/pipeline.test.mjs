@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { buildCatalog } from '../scripts/catalog.mjs'
 import { repo, state } from '../scripts/release.mjs'
 import { toolsIn } from '../scripts/sync-tools.mjs'
+import { frontmatter } from '../scripts/catalog.mjs'
 
 const SKILL = 'plugins/family-tools/skills/meal-planner/SKILL.md'
 
@@ -35,3 +36,8 @@ test('a changed skill file is seen as unreleased', () => copy(t => t + 'changed\
 test('tools are read from server source', () => assert.deepEqual(
   toolsIn('@tool(annotations=READ)\nasync def get_x(a: int = 1) -> dict:\n    """Read x. More detail."""\n'),
   [{ name: 'get_x', access: 'read', about: 'Read x.' }]))
+
+test('a value that real YAML would misread is refused unless quoted', () => {
+  assert.throws(() => frontmatter('---\ndescription: Optional: only some people\n---\n'), /double quotes/)
+  assert.equal(frontmatter('---\ndescription: "Optional: only some people"\n---\n').description, 'Optional: only some people')
+})

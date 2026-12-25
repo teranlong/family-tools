@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Claude's own validator: a skill that fails here loads broken for the family.
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate . && for p in plugins/*/; do claude plugin validate "$p" || exit 1; done
       - run: node --test test/*.test.mjs
       - run: node scripts/publish.mjs
       - name: Commit what the release wrote

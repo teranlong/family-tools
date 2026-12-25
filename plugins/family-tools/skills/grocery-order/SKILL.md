@@ -1,6 +1,6 @@
 ---
 name: grocery-order
-description: Put a shopping list into a Kroger-family cart (Fred Meyer, Ralphs, King Soopers, Smith's, Fry's, QFC, Harris Teeter). Optional: only for people with one of those stores nearby. Use when the user says "order groceries", "fill my cart", or wants prices for a list.
+description: "Put a shopping list into a Kroger-family cart (Fred Meyer, Ralphs, King Soopers, Smith's, Fry's, QFC, Harris Teeter). Optional: only for people with one of those stores nearby. Use when the user says \"order groceries\", \"fill my cart\", or wants prices for a list."
 metadata:
   title: Grocery order
   icon: "🛒"
