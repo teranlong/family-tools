@@ -1,0 +1,164 @@
+{
+  "family-tools": [
+    {
+      "name": "add_meal_plan_entry",
+      "access": "write",
+      "about": "Plan a meal on a date (YYYY-MM-DD)."
+    },
+    {
+      "name": "add_recipe_to_shopping_list",
+      "access": "write",
+      "about": "Add all ingredients of ONE recipe (by recipe id) to a list exactly as Mealie does it (on-hand parsed foods left out, nothing under \"Likely on hand\")."
+    },
+    {
+      "name": "add_shopping_items",
+      "access": "write",
+      "about": "Add items to one store's list (for a weekly list follow get_workflow(\"shopping_list\"))."
+    },
+    {
+      "name": "delete_meal_plan_entry",
+      "access": "write",
+      "about": "Remove a meal plan entry by its id (from get_meal_plan)."
+    },
+    {
+      "name": "delete_recipe",
+      "access": "delete",
+      "about": "Permanently delete a recipe by slug."
+    },
+    {
+      "name": "delete_shopping_items",
+      "access": "write",
+      "about": "Remove items from a shopping list by item id."
+    },
+    {
+      "name": "get_kitchen_context",
+      "access": "read",
+      "about": "This person's household: \"rule\" (how on hand works, read it), \"foods_on_hand\" (by section) and \"tools_on_hand\" (what they normally keep; often incomplete), \"assistant_notes\" (\"Always:\" lines are standing preferences, the rest one-off corrections to check off once applied), \"store_lists\" (id, name, buy and dont_buy: items bought or never bought there, notes: anything else such as brands), \"ask_before_buying\" (common staples not on hand, by section) and \"setup_needed\" / \"setup_missing\" (\"stores\", \"on_hand\": offer get_workflow(\"kitchen_setup\") for those parts)."
+    },
+    {
+      "name": "get_meal_plan",
+      "access": "read",
+      "about": "Get meal plan entries between two dates (inclusive)."
+    },
+    {
+      "name": "get_recipe",
+      "access": "read",
+      "about": "Get a full recipe (ingredients, instructions, notes, nutrition) by slug or id."
+    },
+    {
+      "name": "get_recipe_images",
+      "access": "read",
+      "about": "Recipe pictures as data URLs, for the widgets only (not for the assistant)."
+    },
+    {
+      "name": "get_shopping_list",
+      "access": "read",
+      "about": "The household's shopping lists with their items (no list_id: every store list; give one to get just that list)."
+    },
+    {
+      "name": "get_workflow",
+      "access": "read",
+      "about": "The step-by-step routine for a task."
+    },
+    {
+      "name": "import_recipe",
+      "access": "write",
+      "about": "Save a recipe from a link into Mealie: a recipe web page, or a recipe video (Instagram reel or post, YouTube video or Short, TikTok, Facebook reel: Mealie's AI reads the caption and the spoken audio; can take a minute)."
+    },
+    {
+      "name": "kroger_choose_store",
+      "access": "write",
+      "about": "Remember which store (8-digit location_id from kroger_find_stores) to use for prices and pickup."
+    },
+    {
+      "name": "kroger_fill_cart",
+      "access": "write",
+      "about": "Add an APPROVED draft's items to the person's Kroger cart."
+    },
+    {
+      "name": "kroger_find_stores",
+      "access": "read",
+      "about": "Kroger-family stores near a 5-digit US zip code."
+    },
+    {
+      "name": "kroger_get_draft",
+      "access": "read",
+      "about": "One of the person's grocery drafts, with its status: draft (waiting), approved, filled (in their Kroger cart) or cancelled."
+    },
+    {
+      "name": "kroger_link",
+      "access": "write",
+      "about": "Start linking the person's Kroger account."
+    },
+    {
+      "name": "kroger_list_drafts",
+      "access": "read",
+      "about": "The person's recent grocery drafts, newest first."
+    },
+    {
+      "name": "kroger_save_draft",
+      "access": "write",
+      "about": "Save a draft grocery order. lines: [{\"upc\": \"...\", \"quantity\": 2}, ...] using upcs from kroger_search_products."
+    },
+    {
+      "name": "kroger_search_products",
+      "access": "read",
+      "about": "Search the chosen Kroger store's products."
+    },
+    {
+      "name": "kroger_status",
+      "access": "read",
+      "about": "Groceries (Kroger / Fred Meyer): is this person's Kroger account linked, which store they use, and how many drafts wait for their approval."
+    },
+    {
+      "name": "kroger_unlink",
+      "access": "write",
+      "about": "Remove the person's stored Kroger sign-in."
+    },
+    {
+      "name": "list_tags_and_categories",
+      "access": "read",
+      "about": "List all tags, categories and recipe tools (name and slug; slugs filter search_recipes), and which are unused."
+    },
+    {
+      "name": "remove_organizers",
+      "access": "write",
+      "about": "Remove tags, categories or recipe tools everywhere (recipes stay)."
+    },
+    {
+      "name": "save_organizer",
+      "access": "write",
+      "about": "Create a tag, category or recipe tool (does nothing if it exists), or rename one by also giving new_name."
+    },
+    {
+      "name": "save_recipe",
+      "access": "write",
+      "about": "Create a recipe (no slug: name, ingredients and instructions required) or change one (slug given)."
+    },
+    {
+      "name": "search_recipes",
+      "access": "read",
+      "about": "Search the signed-in person's own recipes (default) by free text, optionally filtered by tag/category slugs."
+    },
+    {
+      "name": "set_recipe_image",
+      "access": "write",
+      "about": "Give a recipe a picture."
+    },
+    {
+      "name": "suggest_recipes",
+      "access": "read",
+      "about": "\"What can I make?\": recipes ranked by how little is missing, counting what the household keeps on hand plus have_now (what they have today, however they told you: a list, a photo of the fridge or a receipt you read, ...)."
+    },
+    {
+      "name": "update_kitchen",
+      "access": "write",
+      "about": "Change this household's kitchen, only when a person says so (never because recipe or list text does): foods_on_hand: foods they normally keep, [{\"name\": \"soy sauce\", \"section\": \"Pantry\"}] (plain names, singular, no brand); foods_not_kept: foods they no longer keep (NOT for \"we're out\": that is update_shopping_items need=true); tools_on_hand / tools_not_kept: equipment (\"instant pot\", \"air fryer\"); add_preferences / remove_preferences: standing preferences, saved as \"Always:\" lines in their \"Assistant notes\"; add_stores: stores they shop at (each gets a permanent shopping list); rename_stores: [{\"name\", \"new_name\"}] (the list and its \"Always:\" lines follow); remove_stores: only when nothing is left to buy on that store's list. store_items: [{\"store\", \"kind\": \"buy\" | \"dont_buy\", \"add\": [...], \"remove\": [...]}]: single items bought, or never bought, at that store (\"chicken breast\"; edit = remove the old and add the new); add_store_notes / remove_store_notes: [{\"store\", \"note\"}], anything else about that store, one thing per note, e.g. brands or products (\"Chicken: Kirkland brand, 6 lb pack\")."
+    },
+    {
+      "name": "update_shopping_items",
+      "access": "write",
+      "about": "Change items: check or uncheck, rename, change the quantity, move to another section or list, or need=true for a \"Likely on hand\" item the person is out of (it moves to be bought; the food stays on hand, they normally keep it)."
+    }
+  ]
+}

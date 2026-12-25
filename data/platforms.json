@@ -1,0 +1,22 @@
+{
+  "layers": [
+    { "id": "marketplace", "title": "Marketplace", "count": "one per audience", "new": "Added once" },
+    { "id": "plugin", "title": "Plugin", "count": "one", "new": "A new plugin is another install" },
+    { "id": "connector", "title": "Connector", "count": "one", "new": "A new connector is another sign-in" },
+    { "id": "skill", "title": "Skills", "count": "many", "new": "A new skill arrives by itself (Gemini: upload it)" },
+    { "id": "tool", "title": "Tools", "count": "many", "new": "A new tool needs no install; it may ask to be allowed" }
+  ],
+  "get": [
+    { "id": "claude", "title": "Claude: phone, web and desktop", "steps": ["On claude.ai in a browser: Customize > Plugins > Add > Add marketplace", "Enter teranlong/family-tools", "Install family-tools and turn on Sync automatically"], "updates": "By itself. Check for updates forces it." },
+    { "id": "claude-code", "title": "Claude Code only", "steps": ["/plugin marketplace add teranlong/family-tools", "/plugin install family-tools@family-tools", "/plugin > Marketplaces: turn on auto-update (off by default)"], "updates": "At start-up, once auto-update is on." },
+    { "id": "gemini-app", "title": "Gemini app (Android assistant)", "steps": ["On gemini.google.com add the connector as a custom app", "Create a skill by uploading each SKILL.md", "On the phone, pick the app with @"], "updates": "Upload the files again after a change." },
+    { "id": "gemini-cli", "title": "Gemini CLI", "steps": ["gemini skills install https://github.com/teranlong/family-tools.git --path plugins/family-tools/skills"], "updates": "Run it again." }
+  ],
+  "support": [
+    { "what": "Plugins in Claude", "free": "yes", "paid": "yes", "source": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude" },
+    { "what": "Skills in Claude", "free": "yes, with code execution on", "paid": "same", "source": "https://support.claude.com/en/articles/12512180-use-skills-in-claude" },
+    { "what": "Claude phone app", "free": "documented, not tried", "paid": "documented, not tried", "source": "https://claude.com/docs/plugins/overview" },
+    { "what": "Custom connectors in Claude", "free": "one", "paid": "several", "source": "https://claude.com/docs/connectors/custom/add-unlisted" },
+    { "what": "Gemini app", "free": "skills and custom connectors, US adults, personal account", "paid": "same", "source": "https://support.google.com/gemini/answer/17209137" }
+  ]
+}

@@ -1,0 +1,47 @@
+// site/index.html, rendered from the catalog alone.
+import { join } from 'node:path'
+import { read, repo } from './release.mjs'
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const row = (label, value) => value ? `<p><small>${esc(label)}</small> ${esc(value)}</p>` : ''
+const card = (title, sub, body, id) => `<details${id ? ` id="${esc(id)}"` : ''}><summary><b>${title}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</summary>${body}</details>`
+
+// What ships, drawn as nested boxes: each layer says how many there are and what adding one means for a family member.
+function renderMap (catalog, connector) {
+  const layer = Object.fromEntries(catalog.platforms.layers.map(l => [l.id, l]))
+  const head = (id, name) => `<h3>${esc(layer[id].title)}${name ? ` <b>${esc(name)}</b>` : ''}<em>${esc(layer[id].count)}</em></h3><small>${esc(layer[id].new)}</small>`
+  const chip = (card, label) => `<button class="chip" data-card="${esc(card)}">${label}</button>`
+  const tools = c => {
+    const n = a => c.tools.filter(t => t.access === a).length
+    return c.tools.length ? `<div class="box">${head('tool')}<p>${n('read')} read · ${n('write')} change · ${n('delete')} delete</p></div>` : ''
+  }
+  const box = c => `<div class="box">${head('connector')}<p>${chip(`c-${c.id}`, `${esc(c.icon)} ${esc(c.title)}`)}</p>${tools(c)}</div>`
+  const plugins = catalog.plugins.map(p => `<div class="box">${head('plugin', p.name)}
+<div class="box">${head('skill')}<p>${p.skills.map(s => chip(`s-${s.id}`, `${esc(s.icon)} ${esc(s.title)}${s.optional ? ' <small>optional</small>' : ''}`)).join('')}</p></div>
+${p.connectors.map(id => box(connector[id])).join('')}</div>`).join('')
+  const outside = catalog.connectors.filter(c => !c.bundled)
+  return `<div class="box">${head('marketplace', catalog.name)}${plugins}</div>
+<h2>Not in the plugin: each person adds it, only if wanted</h2>
+<div class="box dashed">${outside.map(c => `<p>${chip(`c-${c.id}`, `${esc(c.icon)} ${esc(c.title)}`)}<br><small>${esc(c.what)}</small></p>`).join('')}</div>`
+}
+
+export function renderSite (catalog) {
+  const connector = Object.fromEntries(catalog.connectors.map(c => [c.id, c]))
+  const skills = catalog.plugins.flatMap(p => p.skills).map(s => card(
+    `${esc(s.icon)} ${esc(s.title)}${s.optional ? ' <small>optional</small>' : ''}`, s.summary,
+    row('Try', s.example) + row('Starts when', s.when) + row('Needs', s.needs.map(n => connector[n].title).join(', ')) +
+    row('Uses', s.tools.join(', ')) + `<p><a href="${esc(s.url)}">Skill file</a></p>`, `s-${s.id}`))
+  const connectors = catalog.connectors.map(c => card(`${esc(c.icon)} ${esc(c.title)}`, c.what,
+    row('Sign in', c.signIn) + row('Address', c.url) +
+    (c.tools.length ? card(`${c.tools.length} tools`, '', c.tools.map(t => `<p><code>${esc(t.name)}</code> <small>${esc(t.access)}</small><br>${esc(t.about)}</p>`).join('')) : ''), `c-${c.id}`))
+  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`))
+  const where = catalog.platforms.support.map(w => card(esc(w.what), '', row('Free', w.free) + row('Paid', w.paid) + `<p><a href="${esc(w.source)}">Source</a></p>`))
+  return read(join(repo, 'scripts', 'site.template.html'))
+    .replace('{{version}}', () => esc(catalog.plugins.map(p => `${p.name} ${p.version}`).join(', ')))
+    .replace('{{about}}', () => esc(catalog.plugins.map(p => p.description).join(' ')))
+    .replace('{{map}}', () => renderMap(catalog, connector))
+    .replace('{{skills}}', () => skills.join('\n'))
+    .replace('{{connectors}}', () => connectors.join('\n'))
+    .replace('{{get}}', () => get.join('\n'))
+    .replace('{{where}}', () => where.join('\n'))
+}

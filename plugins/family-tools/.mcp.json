@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "family-tools": { "type": "http", "url": "https://mealie-mcp.tail9df51c.ts.net/mcp" }
+  }
+}

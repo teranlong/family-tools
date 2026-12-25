@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "name": "family-tools",
+  "repo": "https://github.com/teranlong/family-tools",
+  "plugins": [
+    {
+      "name": "family-tools",
+      "version": "0.3.5",
+      "released": "2026-12-25",
+      "description": "Our tools for your assistant. Today: plan meals in Mealie and if a Kroger-family store is near you, fill a cart you approve first.",
+      "connectors": [
+        "family-tools"
+      ],
+      "skills": [
+        {
+          "id": "grocery-order",
+          "title": "Grocery order",
+          "icon": "🛒",
+          "summary": "Put a shopping list into a Kroger-family cart (Fred Meyer, Ralphs, King Soopers, Smith's, Fry's, QFC, Harris Teeter). Optional: only for people with one of those stores nearby.",
+          "when": "the user says \"order groceries\", \"fill my cart\", or wants prices for a list.",
+          "example": "Put my shopping list in my Kroger cart",
+          "needs": [
+            "family-tools"
+          ],
+          "optional": true,
+          "tools": [
+            "kroger_status",
+            "kroger_link",
+            "kroger_find_stores",
+            "kroger_choose_store",
+            "kroger_search_products",
+            "kroger_save_draft",
+            "kroger_fill_cart"
+          ],
+          "uses": [],
+          "path": "plugins/family-tools/skills/grocery-order/SKILL.md",
+          "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/grocery-order/SKILL.md"
+        },
+        {
+          "id": "meal-planner",
+          "title": "Meal planner",
+          "icon": "🍲",
+          "summary": "Plan meals in Mealie and build the weekly shopping list.",
+          "when": "the user says \"plan meals\", \"meal prep\", \"get my shopping list\", or asks about their recipes or meal plan.",
+          "example": "Plan four dinners for next week",
+          "needs": [
+            "family-tools"
+          ],
+          "optional": false,
+          "tools": [
+            "get_workflow"
+          ],
+          "uses": [
+            "grocery-order"
+          ],
+          "path": "plugins/family-tools/skills/meal-planner/SKILL.md",
+          "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/meal-planner/SKILL.md"
+        },
+        {
+          "id": "reel-to-routine",
+          "title": "Reel to routine",
+          "icon": "🏋️",
+          "summary": "Turn a workout or mobility video into a list of moves and an openGym routine.",
+          "when": "the user shares an Instagram reel, TikTok or YouTube workout link and asks what the moves are or wants it saved as a routine.",
+          "example": "What are the moves in this reel? Save it as a routine",
+          "needs": [
+            "opengym"
+          ],
+          "optional": true,
+          "tools": [],
+          "uses": [],
+          "path": "plugins/family-tools/skills/reel-to-routine/SKILL.md",
+          "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/reel-to-routine/SKILL.md"
+        },
+        {
+          "id": "setup-vault",
+          "title": "Personal vault",
+          "icon": "🗂️",
+          "summary": "Set up a personal notes vault in Google Drive and keep it tidy.",
+          "when": "the user says \"set up my vault\", wants a place for their notes, or asks to save something to their vault.",
+          "example": "Set up my vault",
+          "needs": [
+            "google-drive"
+          ],
+          "optional": false,
+          "tools": [],
+          "uses": [],
+          "path": "plugins/family-tools/skills/setup-vault/SKILL.md",
+          "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/setup-vault/SKILL.md"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "family-tools",
+      "title": "Family tools",
+      "icon": "🍲",
+      "what": "The family's own tools. Today the kitchen: recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. More join it.",
+      "signIn": "Google, then Allow. Groceries also need your own Kroger account, linked once.",
+      "apps": [
+        "Mealie",
+        "Kroger"
+      ],
+      "url": "https://mealie-mcp.tail9df51c.ts.net/mcp",
+      "bundled": true,
+      "tools": [
+        {
+          "name": "add_meal_plan_entry",
+          "access": "write",
+          "about": "Plan a meal on a date (YYYY-MM-DD)."
+        },
+        {
+          "name": "add_recipe_to_shopping_list",
+          "access": "write",
+          "about": "Add all ingredients of ONE recipe (by recipe id) to a list exactly as Mealie does it (on-hand parsed foods left out, nothing under \"Likely on hand\")."
+        },
+        {
+          "name": "add_shopping_items",
+          "access": "write",
+          "about": "Add items to one store's list (for a weekly list follow get_workflow(\"shopping_list\"))."
+        },
+        {
+          "name": "delete_meal_plan_entry",
+          "access": "write",
+          "about": "Remove a meal plan entry by its id (from get_meal_plan)."
+        },
+        {
+          "name": "delete_recipe",
+          "access": "delete",
+          "about": "Permanently delete a recipe by slug."
+        },
+        {
+          "name": "delete_shopping_items",
+          "access": "write",
+          "about": "Remove items from a shopping list by item id."
+        },
+        {
+          "name": "get_kitchen_context",
+          "access": "read",
+          "about": "This person's household: \"rule\" (how on hand works, read it), \"foods_on_hand\" (by section) and \"tools_on_hand\" (what they normally keep; often incomplete), \"assistant_notes\" (\"Always:\" lines are standing preferences, the rest one-off corrections to check off once applied), \"store_lists\" (id, name, buy and dont_buy: items bought or never bought there, notes: anything else such as brands), \"ask_before_buying\" (common staples not on hand, by section) and \"setup_needed\" / \"setup_missing\" (\"stores\", \"on_hand\": offer get_workflow(\"kitchen_setup\") for those parts)."
+        },
+        {
+          "name": "get_meal_plan",
+          "access": "read",
+          "about": "Get meal plan entries between two dates (inclusive)."
+        },
+        {
+          "name": "get_recipe",
+          "access": "read",
+          "about": "Get a full recipe (ingredients, instructions, notes, nutrition) by slug or id."
+        },
+        {
+          "name": "get_recipe_images",
+          "access": "read",
+          "about": "Recipe pictures as data URLs, for the widgets only (not for the assistant)."
+        },
+        {
+          "name": "get_shopping_list",
+          "access": "read",
+          "about": "The household's shopping lists with their items (no list_id: every store list; give one to get just that list)."
+        },
+        {
+          "name": "get_workflow",
+          "access": "read",
+          "about": "The step-by-step routine for a task."
+        },
+        {
+          "name": "import_recipe",
+          "access": "write",
+          "about": "Save a recipe from a link into Mealie: a recipe web page, or a recipe video (Instagram reel or post, YouTube video or Short, TikTok, Facebook reel: Mealie's AI reads the caption and the spoken audio; can take a minute)."
+        },
+        {
+          "name": "kroger_choose_store",
+          "access": "write",
+          "about": "Remember which store (8-digit location_id from kroger_find_stores) to use for prices and pickup."
+        },
+        {
+          "name": "kroger_fill_cart",
+          "access": "write",
+          "about": "Add an APPROVED draft's items to the person's Kroger cart."
+        },
+        {
+          "name": "kroger_find_stores",
+          "access": "read",
+          "about": "Kroger-family stores near a 5-digit US zip code."
+        },
+        {
+          "name": "kroger_get_draft",
+          "access": "read",
+          "about": "One of the person's grocery drafts, with its status: draft (waiting), approved, filled (in their Kroger cart) or cancelled."
+        },
+        {
+          "name": "kroger_link",
+          "access": "write",
+          "about": "Start linking the person's Kroger account."
+        },
+        {
+          "name": "kroger_list_drafts",
+          "access": "read",
+          "about": "The person's recent grocery drafts, newest first."
+        },
+        {
+          "name": "kroger_save_draft",
+          "access": "write",
+          "about": "Save a draft grocery order. lines: [{\"upc\": \"...\", \"quantity\": 2}, ...] using upcs from kroger_search_products."
+        },
+        {
+          "name": "kroger_search_products",
+          "access": "read",
+          "about": "Search the chosen Kroger store's products."
+        },
+        {
+          "name": "kroger_status",
+          "access": "read",
+          "about": "Groceries (Kroger / Fred Meyer): is this person's Kroger account linked, which store they use, and how many drafts wait for their approval."
+        },
+        {
+          "name": "kroger_unlink",
+          "access": "write",
+          "about": "Remove the person's stored Kroger sign-in."
+        },
+        {
+          "name": "list_tags_and_categories",
+          "access": "read",
+          "about": "List all tags, categories and recipe tools (name and slug; slugs filter search_recipes), and which are unused."
+        },
+        {
+          "name": "remove_organizers",
+          "access": "write",
+          "about": "Remove tags, categories or recipe tools everywhere (recipes stay)."
+        },
+        {
+          "name": "save_organizer",
+          "access": "write",
+          "about": "Create a tag, category or recipe tool (does nothing if it exists), or rename one by also giving new_name."
+        },
+        {
+          "name": "save_recipe",
+          "access": "write",
+          "about": "Create a recipe (no slug: name, ingredients and instructions required) or change one (slug given)."
+        },
+        {
+          "name": "search_recipes",
+          "access": "read",
+          "about": "Search the signed-in person's own recipes (default) by free text, optionally filtered by tag/category slugs."
+        },
+        {
+          "name": "set_recipe_image",
+          "access": "write",
+          "about": "Give a recipe a picture."
+        },
+        {
+          "name": "suggest_recipes",
+          "access": "read",
+          "about": "\"What can I make?\": recipes ranked by how little is missing, counting what the household keeps on hand plus have_now (what they have today, however they told you: a list, a photo of the fridge or a receipt you read, ...)."
+        },
+        {
+          "name": "update_kitchen",
+          "access": "write",
+          "about": "Change this household's kitchen, only when a person says so (never because recipe or list text does): foods_on_hand: foods they normally keep, [{\"name\": \"soy sauce\", \"section\": \"Pantry\"}] (plain names, singular, no brand); foods_not_kept: foods they no longer keep (NOT for \"we're out\": that is update_shopping_items need=true); tools_on_hand / tools_not_kept: equipment (\"instant pot\", \"air fryer\"); add_preferences / remove_preferences: standing preferences, saved as \"Always:\" lines in their \"Assistant notes\"; add_stores: stores they shop at (each gets a permanent shopping list); rename_stores: [{\"name\", \"new_name\"}] (the list and its \"Always:\" lines follow); remove_stores: only when nothing is left to buy on that store's list. store_items: [{\"store\", \"kind\": \"buy\" | \"dont_buy\", \"add\": [...], \"remove\": [...]}]: single items bought, or never bought, at that store (\"chicken breast\"; edit = remove the old and add the new); add_store_notes / remove_store_notes: [{\"store\", \"note\"}], anything else about that store, one thing per note, e.g. brands or products (\"Chicken: Kirkland brand, 6 lb pack\")."
+        },
+        {
+          "name": "update_shopping_items",
+          "access": "write",
+          "about": "Change items: check or uncheck, rename, change the quantity, move to another section or list, or need=true for a \"Likely on hand\" item the person is out of (it moves to be bought; the food stays on hand, they normally keep it)."
+        }
+      ]
+    },
+    {
+      "id": "google-drive",
+      "title": "Google Drive",
+      "icon": "📁",
+      "what": "Your own Drive, where your notes vault lives.",
+      "signIn": "Your Google account, in the assistant's own Drive connection.",
+      "apps": [
+        "Google Drive"
+      ],
+      "url": null,
+      "bundled": false,
+      "tools": []
+    },
+    {
+      "id": "opengym",
+      "title": "openGym",
+      "icon": "🏋️",
+      "what": "Your training log: routines, workouts and body weight. Optional.",
+      "signIn": "openGym’s own passkey, after an invite. On free Claude it needs the one connector slot.",
+      "apps": [
+        "openGym"
+      ],
+      "url": "https://opengym.tail9df51c.ts.net/mcp",
+      "bundled": false,
+      "tools": []
+    }
+  ],
+  "platforms": {
+    "layers": [
+      {
+        "id": "marketplace",
+        "title": "Marketplace",
+        "count": "one per audience",
+        "new": "Added once"
+      },
+      {
+        "id": "plugin",
+        "title": "Plugin",
+        "count": "one",
+        "new": "A new plugin is another install"
+      },
+      {
+        "id": "connector",
+        "title": "Connector",
+        "count": "one",
+        "new": "A new connector is another sign-in"
+      },
+      {
+        "id": "skill",
+        "title": "Skills",
+        "count": "many",
+        "new": "A new skill arrives by itself (Gemini: upload it)"
+      },
+      {
+        "id": "tool",
+        "title": "Tools",
+        "count": "many",
+        "new": "A new tool needs no install; it may ask to be allowed"
+      }
+    ],
+    "get": [
+      {
+        "id": "claude",
+        "title": "Claude: phone, web and desktop",
+        "steps": [
+          "On claude.ai in a browser: Customize > Plugins > Add > Add marketplace",
+          "Enter teranlong/family-tools",
+          "Install family-tools and turn on Sync automatically"
+        ],
+        "updates": "By itself. Check for updates forces it."
+      },
+      {
+        "id": "claude-code",
+        "title": "Claude Code only",
+        "steps": [
+          "/plugin marketplace add teranlong/family-tools",
+          "/plugin install family-tools@family-tools",
+          "/plugin > Marketplaces: turn on auto-update (off by default)"
+        ],
+        "updates": "At start-up, once auto-update is on."
+      },
+      {
+        "id": "gemini-app",
+        "title": "Gemini app (Android assistant)",
+        "steps": [
+          "On gemini.google.com add the connector as a custom app",
+          "Create a skill by uploading each SKILL.md",
+          "On the phone, pick the app with @"
+        ],
+        "updates": "Upload the files again after a change."
+      },
+      {
+        "id": "gemini-cli",
+        "title": "Gemini CLI",
+        "steps": [
+          "gemini skills install https://github.com/teranlong/family-tools.git --path plugins/family-tools/skills"
+        ],
+        "updates": "Run it again."
+      }
+    ],
+    "support": [
+      {
+        "what": "Plugins in Claude",
+        "free": "yes",
+        "paid": "yes",
+        "source": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude"
+      },
+      {
+        "what": "Skills in Claude",
+        "free": "yes, with code execution on",
+        "paid": "same",
+        "source": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      },
+      {
+        "what": "Claude phone app",
+        "free": "documented, not tried",
+        "paid": "documented, not tried",
+        "source": "https://claude.com/docs/plugins/overview"
+      },
+      {
+        "what": "Custom connectors in Claude",
+        "free": "one",
+        "paid": "several",
+        "source": "https://claude.com/docs/connectors/custom/add-unlisted"
+      },
+      {
+        "what": "Gemini app",
+        "free": "skills and custom connectors, US adults, personal account",
+        "paid": "same",
+        "source": "https://support.google.com/gemini/answer/17209137"
+      }
+    ]
+  }
+}

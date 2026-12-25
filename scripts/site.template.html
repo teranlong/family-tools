@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plugin X-ray</title>
+<meta name="claude:search" content="A catalog of what our assistant plugin ships: its skills, its connector, how to get it and where it works. Tap a card to open it.">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f1d1a;--soft:#6d675e;--line:#e2ddd3;--accent:#0f6e62;--tint:#d9efe9}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#eeece6;--soft:#a39d92;--line:#343330;--accent:#6fd3c1;--tint:#163b35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(190px + env(safe-area-inset-bottom))}
+h1{font-size:1.3rem;margin:4px 0 16px}
+h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 8px}
+.page{display:none}.page.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.node{flex:1 1 150px;min-height:56px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer;transition:opacity .15s}
+.node small{display:block;font-weight:400;color:var(--soft);margin-top:6px;font-size:.78rem}
+.node:hover,.node:focus-visible{border-color:var(--accent)}
+.picking .node{opacity:.35}
+.picking .node.near{opacity:1;background:var(--tint)}
+.picking .node.sel{opacity:1;background:var(--tint);border-color:var(--accent)}
+.arrow{text-align:center;color:var(--soft);padding:4px 0}
+#info{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:744px;margin:0 auto;background:var(--card);border:1.5px solid var(--accent);border-radius:16px;padding:12px 16px}
+#info p{margin:4px 0 0;color:var(--soft)}
+#info[hidden]{display:none}
+details,.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer}summary span{display:block;color:var(--soft)}
+ol{margin:0;padding-left:1.2em}li{margin:6px 0}
+footer{color:var(--soft);font-size:.8rem;margin-top:16px}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;color:var(--soft);font:inherit;font-size:.8rem;padding:8px 0 10px;cursor:pointer}
+nav button i{display:block;width:56px;margin:0 auto 2px;border-radius:16px;font-style:normal;font-size:1.1rem;line-height:28px}
+nav button[aria-selected=true]{color:var(--ink);font-weight:600}
+nav button[aria-selected=true] i{background:var(--tint)}
+small{color:var(--soft)}summary b{font-size:1.05rem}details p{margin:8px 0 0;overflow-wrap:anywhere}a{color:var(--accent)}code{font-size:.85em}li,a{overflow-wrap:anywhere}h2{margin-top:18px}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;background:var(--card)}.box .box{background:var(--bg)}.box .box .box{background:var(--card)}.box .box .box .box{background:var(--bg)}.dashed{border-style:dashed}
+h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:400;background:var(--tint);border-radius:10px;padding:2px 8px;white-space:nowrap}.box p{margin:8px 0 0}
+.chip{font:inherit;font-size:.9rem;color:inherit;background:var(--tint);border:0;border-radius:20px;padding:6px 12px;margin:0 6px 6px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>📦 {{version}}</h1>
+<div class="page on" id="map">
+{{map}}
+</div>
+<div class="page" id="inside">
+<p>{{about}}</p>
+<h2>Skills (when to use the tools)</h2>
+{{skills}}
+<h2>Connectors (the tools)</h2>
+{{connectors}}
+</div>
+<div class="page" id="get">
+{{get}}
+</div>
+<div class="page" id="where">
+{{where}}
+</div>
+</main>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-page="map"><i>🗺️</i>Ships</button>
+<button role="tab" aria-selected="false" data-page="inside"><i>📦</i>Inside</button>
+<button role="tab" aria-selected="false" data-page="get"><i>⬇️</i>Get it</button>
+<button role="tab" aria-selected="false" data-page="where"><i>📱</i>Where</button>
+</nav>
+<script>
+for (const tab of document.querySelectorAll('nav button')) {
+  tab.addEventListener('click', () => {
+    for (const t of document.querySelectorAll('nav button')) t.setAttribute('aria-selected', String(t === tab))
+    for (const p of document.querySelectorAll('.page')) p.classList.toggle('on', p.id === tab.dataset.page)
+    scrollTo(0, 0)
+  })
+}
+for (const chip of document.querySelectorAll('.chip')) {
+  chip.addEventListener('click', () => {
+    document.querySelector('[data-page=inside]').click()
+    const card = document.getElementById(chip.dataset.card)
+    card.open = true
+    card.scrollIntoView({ block: 'start' })
+  })
+}
+</script>
+</body>
+</html>

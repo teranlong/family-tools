@@ -1,0 +1,32 @@
+{
+  "family-tools": {
+    "title": "Family tools",
+    "icon": "🍲",
+    "what": "The family's own tools. Today the kitchen: recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. More join it.",
+    "sign_in": "Google, then Allow. Groceries also need your own Kroger account, linked once.",
+    "apps": [
+      "Mealie",
+      "Kroger"
+    ],
+    "tools_from": "apps/mealie/bridge/mealie_mcp"
+  },
+  "google-drive": {
+    "title": "Google Drive",
+    "icon": "📁",
+    "what": "Your own Drive, where your notes vault lives.",
+    "sign_in": "Your Google account, in the assistant's own Drive connection.",
+    "apps": [
+      "Google Drive"
+    ]
+  },
+  "opengym": {
+    "title": "openGym",
+    "icon": "🏋️",
+    "what": "Your training log: routines, workouts and body weight. Optional.",
+    "sign_in": "openGym’s own passkey, after an invite. On free Claude it needs the one connector slot.",
+    "apps": [
+      "openGym"
+    ],
+    "url": "https://opengym.tail9df51c.ts.net/mcp"
+  }
+}
