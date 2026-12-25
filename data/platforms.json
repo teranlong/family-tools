@@ -102,11 +102,11 @@
         "title": "Add the plugin",
         "link": {
           "text": "Open Claude",
-          "url": "https://claude.ai/customize"
+          "url": "https://claude.ai/customize/plugins"
         },
         "copy": "teranlong/family-tools",
         "lines": [
-          "Plugins, then Add, then Add marketplace, then Add from a repository.",
+          "Tap Add, then Add marketplace, then Add from a repository.",
           "Paste this and add it:",
           "Open family-tools and tap Add. A warning that it is unchecked is expected: it is Teran’s.",
           "Already added the Family tools connector before? Remove it first, or you get every tool twice."
