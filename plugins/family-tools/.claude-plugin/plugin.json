@@ -1,7 +1,7 @@
 {
   "name": "family-tools",
   "version": "0.3.5",
-  "description": "Our tools for your assistant. Today: plan meals in Mealie and if a Kroger-family store is near you, fill a cart you approve first.",
+  "description": "Our tools for your assistant. Plan meals in Mealie, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
   "license": "UNLICENSED",
   "author": {
     "name": "Teran"
