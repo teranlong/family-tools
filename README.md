@@ -1,7 +1,7 @@
 # family-tools: what we ship to assistants
 
 One marketplace (`.claude-plugin/marketplace.json`), one plugin (`family-tools/`). The catalog of what is inside is generated:
-`xray.html`.
+`index.html`.
 
 **Why one plugin:** one install and one update path, and each skill only loads when its description matches. Add a second plugin
 only when some people should not get something, or it brings its own connector: Claude Free allows one custom connector, and whether
