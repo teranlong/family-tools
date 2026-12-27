@@ -17,6 +17,8 @@ never use GitHub's merge button or
 `git fetch && git rebase origin/main`, then `git push origin HEAD:main` (the pull request closes itself).
 
 ## The durable pattern
+
+**Why:** to stay free to change what is behind the scenes without interrupting anyone or setting up their phones again.
 People connect once. Everything behind that connection may change.
 
 **Permanent** (in `data/contract.json`; the check refuses a change): the marketplace name, plugin names, each connector's id and
@@ -39,7 +41,9 @@ address, and tool names. Changing one costs every user a setup step or breaks th
   there disappears for everyone else.
 - **A second connector** is not free: everyone using those tools adds it and signs in once, and free Claude allows only one. Split
   only for a different audience or a different trust level. Teran's own tools never belong in this repo.
-- Never rename the marketplace or a plugin: installs do not follow.
+- Display titles are free to change. A plugin can be renamed by adding `renames` to `marketplace.json` (documented for Claude Code,
+  not for claude.ai or Cowork: test there first). Never rename the marketplace or the connector's key in `.mcp.json`.
+- Renaming a tool keeps the connection; people may be asked to allow it again, and prompts naming it need updating.
 - Finance and anything private never goes in a shared plugin.
 
 ## Rules
