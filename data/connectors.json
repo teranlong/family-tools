@@ -10,13 +10,14 @@
     ],
     "tools_from": "apps/mealie/bridge/mealie_mcp"
   },
-  "google-drive": {
-    "title": "Google Drive",
+  "cloud-files": {
+    "title": "Google Drive or OneDrive",
     "icon": "📁",
-    "what": "Your own Drive, where your notes vault lives.",
-    "sign_in": "Your Google account, in the assistant's own Drive connection.",
+    "what": "Your own cloud storage, where your notes vault lives. One of the two.",
+    "sign_in": "Your Google or Microsoft account, in the assistant's own connection.",
     "apps": [
-      "Google Drive"
+      "Google Drive",
+      "Microsoft 365"
     ]
   },
   "opengym": {

@@ -41,3 +41,26 @@ test('a value that real YAML would misread is refused unless quoted', () => {
   assert.throws(() => frontmatter('---\ndescription: Optional: only some people\n---\n'), /double quotes/)
   assert.equal(frontmatter('---\ndescription: "Optional: only some people"\n---\n').description, 'Optional: only some people')
 })
+
+// The vault wizard: the skill is what an assistant follows, the page is what the person sees. They must say the same.
+const vault = f => readFileSync(join(repo, 'plugins/family-tools/skills/setup-vault', f), 'utf8').replace(/\r\n/g, '\n')
+const block = (html, id) => JSON.parse(html.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`))[1])
+
+test('the vault plan page and its skill have the same ladder and rules', () => {
+  const skill = vault('SKILL.md')
+  const model = block(vault('context-plan.html'), 'model')
+  const section = title => skill.split(`## ${title}\n`)[1].split('\n## ')[0].split('\n')
+  const asked = section('Where it goes').filter(l => l.startsWith('| ')).slice(1)
+    .map(l => l.split('|')[1].trim().replace(' (only with a partner)', ''))
+  assert.deepEqual(asked, model.ladder.map(r => r.q))
+  assert.deepEqual(section('Rules').filter(l => l.startsWith('- ')).map(l => l.slice(2)), model.rules)
+})
+
+test('the vault plan page parses and every example lands on a real step', () => {
+  const html = vault('context-plan.html')
+  const model = block(html, 'model')
+  assert.equal(block(html, 'choices').status, 'draft')
+  new Function(html.split('<script>\n')[1].split('</script>')[0])
+  const ids = model.ladder.map(r => r.id)
+  for (const [label, ...to] of model.examples) for (const id of to) assert.ok(ids.includes(id), `${label}: ${id}`)
+})

@@ -26,3 +26,4 @@ Split only with a direct reason; every extra install or sign-in is a step for fa
 ## Rules
 - Skills are for adults in separate homes: no shared-household wording, the reader's own time zone, store features optional.
 - Never put secrets, personal notes or vault contents in the plugin.
+- `setup-vault` states its ladder and rules twice (`SKILL.md` and `context-plan.html`): change both; a test compares them.
