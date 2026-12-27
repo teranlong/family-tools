@@ -61,6 +61,101 @@
       "about": "The routine for a task."
     },
     {
+      "name": "gym_create_routine",
+      "access": "write",
+      "about": "Create a routine in the user's openGym plan (it syncs to all their devices), e.g. \"squat 5 × 5 at 100 kg, plank 3 × 60 s, Tuesdays and Fridays\"."
+    },
+    {
+      "name": "gym_delete_routine",
+      "access": "delete",
+      "about": "Delete a routine from the plan, and from every weekday and date it was planned on."
+    },
+    {
+      "name": "gym_estimate_1rm",
+      "access": "read",
+      "about": "Estimate one-rep max using Epley, Brzycki or Lombardi formulas."
+    },
+    {
+      "name": "gym_get_bodyweight",
+      "access": "read",
+      "about": "Get the body-weight log: one entry per day, chronological, with the day's weight, current goal, deltas vs goal (signed positive = above goal), and a latest summary."
+    },
+    {
+      "name": "gym_get_measurements",
+      "access": "read",
+      "about": "Get the body measurements logged on the Measurements screen: one entry per day, oldest first, with the fields measured that day (a field not measured is absent, never 0) and the day's note, plus `change` per field between its first and last reading in the window and the `latest` entry."
+    },
+    {
+      "name": "gym_get_programme",
+      "access": "read",
+      "about": "Show the user's programmes: routines run as a block of 1 to 16 calendar weeks, each week with optional targets (a %1RM per exercise, an RPE per exercise or for the whole week, a deload week). `running` is the one in progress, or null: its current week (1-based) of how many, whether it is paused or done, and this week's targets."
+    },
+    {
+      "name": "gym_get_routine",
+      "access": "read",
+      "about": "Get the full exercise list for a single routine (the same view the routine editor shows)."
+    },
+    {
+      "name": "gym_get_week_plan",
+      "access": "read",
+      "about": "Show the user's training plan. `days` is the authoritative answer to \"what is planned when\": the next seven dates from today with the routines planned for each (a date can hold several — a combined day) and how each was decided: a coach-week session (\"coach\"), a session the user pinned to that date (\"pinned\"), a one-off routine override (\"override\"), a \"rest\" override (\"rest_override\"), the weekday plan (\"weekday\") or nothing (\"rest\"). `coach_week` is the current coach week when one is running (a week written by an external planner through the API, never by the app): its sessions are done IN ORDER on whatever days the user trains (no weekday attached), the first undone one is today's session, a session can be pinned to a date, and `waiting` means the week starts on `starts_on`. `weekdays` is the user's own weekly plan keyed by JS getDay() (Sunday=0 … Saturday=6, the openGym state convention) — in a coach week it holds only the routines the user planned themselves, which ride along beside the coach-week session."
+    },
+    {
+      "name": "gym_get_workout",
+      "access": "read",
+      "about": "Get the full breakdown of one workout: every exercise, its mode (reps/time/cardio), the target, and per-set labels (e.g. \"5 @ 60 kg\", \"1:30 · 20 kg\"), and form_videos: how many sets the user filmed (a count only; the videos are never shared)."
+    },
+    {
+      "name": "gym_list_routines",
+      "access": "read",
+      "about": "List the workout routines saved in the user's openGym profile (the same list the Plan screen shows)."
+    },
+    {
+      "name": "gym_list_workouts",
+      "access": "read",
+      "about": "List recent finished workouts, newest first."
+    },
+    {
+      "name": "gym_log_workout",
+      "access": "write",
+      "about": "Log a workout the user describes into their openGym history (it syncs to all their devices)."
+    },
+    {
+      "name": "gym_muscle_balance",
+      "access": "read",
+      "about": "Show which muscles the user has trained in a period, ranked by \"effective sets\" (volume in kg is intentionally not used — 100 kg leg press vs 12 kg lateral raise say nothing about which muscle worked harder)."
+    },
+    {
+      "name": "gym_preview_session",
+      "access": "read",
+      "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
+    },
+    {
+      "name": "gym_search_exercises",
+      "access": "read",
+      "about": "Search openGym's exercise library (the built-in catalogue plus the user's own exercises) by name, muscle or equipment, e.g. \"romanian deadlift\", \"rear delt dumbbell\", \"pull-up bar\"."
+    },
+    {
+      "name": "gym_status",
+      "access": "read",
+      "about": "Workouts (openGym): is this person's account linked? If not, give them link_url."
+    },
+    {
+      "name": "gym_unlink",
+      "access": "write",
+      "about": "Remove this person's stored openGym sign-in."
+    },
+    {
+      "name": "gym_update_folder",
+      "access": "write",
+      "about": "Rename a routine folder or set its description, the one line saying what belongs in it (list_routines `folders` shows both)."
+    },
+    {
+      "name": "gym_update_routine",
+      "access": "write",
+      "about": "Change a routine: rename it, replace its exercise list, append exercises, or move it to other weekdays."
+    },
+    {
       "name": "import_recipe",
       "access": "write",
       "about": "Save a recipe from a link: a web page or a video (Instagram, YouTube, TikTok, Facebook; can take a minute)."

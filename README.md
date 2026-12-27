@@ -5,8 +5,7 @@ One marketplace (`.claude-plugin/marketplace.json`), one plugin (`family-tools/`
 
 **Why one plugin:** one install and one update path, and each skill only loads when its description matches. Add a second plugin
 only when some people should not get something, or it brings its own connector: Claude Free allows one custom connector, and whether
-a plugin's connector counts toward that is not documented. So this plugin carries only the Family tools connector (recipes and Kroger today; later tools join it);
-openGym stays a separate, optional connector.
+a plugin's connector counts toward that is not documented. So this plugin carries only the Family tools connector (recipes, Kroger, trips and openGym; later tools join it).
 
 ## Add or change a skill
 1. `node scripts/new-skill.mjs <name> "What it does." "Use when ..."` (or edit a file under `plugins/family-tools/`).
@@ -31,11 +30,11 @@ Never put secrets, personal notes or vault contents in the plugin.
 one. Don't edit either by hand. A tool renamed on the server shows up here only after `sync-tools` is run.
 
 The repo is **public** (since 2026-12-24), and so is the site the release workflow puts on GitHub Pages:
-<https://teranlong.github.io/family-tools/>. Anyone can read everything here; signing in to a connector is still limited to the
+<https://setup.teranlong.com/>. Anyone can read everything here; signing in to a connector is still limited to the
 family list.
 
 ## Family members
-They follow one page, the site's **Set up** tab (<https://teranlong.github.io/family-tools/>). It is the only home for setup
+They follow one page, the site's **Set up** tab (<https://setup.teranlong.com/>). It is the only home for setup
 steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to it and never copy it.
 
 ## Turning plugins on and off
@@ -44,11 +43,11 @@ steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to 
 - Gemini app: turn the skill or the connected app off on gemini.google.com. CLI: `gemini skills disable <name>`.
 
 ## Gemini app (phone assistant)
-Steps for people: [the setup page, Gemini](https://teranlong.github.io/family-tools/#gemini).
+Steps for people: [the setup page, Gemini](https://setup.teranlong.com/#gemini).
 Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skills](https://support.google.com/gemini/answer/17094296).
 - The bridge must allow each person's Gemini return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`).
 - Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
-- Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude or openGym.
+- Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude.
 
 ## Family folder
 For Google Drive, which Gemini can read: `node scripts/family-folder.mjs "<My Drive>/_FamilyHub"`. It rewrites the index and

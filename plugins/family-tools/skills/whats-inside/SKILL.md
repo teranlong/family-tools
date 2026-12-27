@@ -12,5 +12,5 @@ metadata:
 # What's inside
 
 1. Answer in a few lines from the skills and connector tools you actually have now. Do not list tool names unless asked.
-2. Give this link for the full picture, always up to date: <https://teranlong.github.io/family-tools/>
+2. Give this link for the full picture, always up to date: <https://setup.teranlong.com/>
 3. To set up or fix the connection, point to the same page: its first tab has the steps.

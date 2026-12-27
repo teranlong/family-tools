@@ -6,7 +6,8 @@ metadata:
   title: Reel to routine
   icon: "🏋️"
   example: What are the moves in this reel? Save it as a routine
-  needs: opengym
+  needs: family-tools
+  tools: gym_status gym_search_exercises gym_create_routine
   optional: "yes"
 ---
 
@@ -26,9 +27,9 @@ Know the person's injuries, equipment and preferences. If their notes or project
 List each move in one line. Flag any that conflict with their injuries or equipment and give a safer swap.
 
 ## 3. Build, only if asked
-This needs the openGym connector. Without it, give the list and stop.
-- Match each move with openGym `search_exercises`. Say when a match is approximate or missing.
-- Preview with `create_routine` and `dry_run: true`. Save only after they agree.
+This needs openGym on their Family tools. Check `gym_status`: if not linked, give them its link. If they do not use openGym, give the list and stop.
+- Match each move with `gym_search_exercises`. Say when a match is approximate or missing.
+- Preview with `gym_create_routine` and `dry_run: true`. Save only after they agree.
 - Keep it off their weekly plan unless they ask.
 
 ## 4. Record

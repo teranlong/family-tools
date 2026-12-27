@@ -5,7 +5,7 @@
     "family-tools"
   ],
   "connectors": {
-    "family-tools": "https://mealie-mcp.tail9df51c.ts.net/mcp"
+    "family-tools": "https://tools.teranlong.com/mcp"
   },
   "tools": {
     "family-tools": [
@@ -21,6 +21,25 @@
       "get_recipe_images",
       "get_shopping_list",
       "get_workflow",
+      "gym_create_routine",
+      "gym_delete_routine",
+      "gym_estimate_1rm",
+      "gym_get_bodyweight",
+      "gym_get_measurements",
+      "gym_get_programme",
+      "gym_get_routine",
+      "gym_get_week_plan",
+      "gym_get_workout",
+      "gym_list_routines",
+      "gym_list_workouts",
+      "gym_log_workout",
+      "gym_muscle_balance",
+      "gym_preview_session",
+      "gym_search_exercises",
+      "gym_status",
+      "gym_unlink",
+      "gym_update_folder",
+      "gym_update_routine",
       "import_recipe",
       "kroger_choose_store",
       "kroger_fill_cart",

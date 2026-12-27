@@ -37,8 +37,9 @@
     "title": "Workouts",
     "name": "openGym",
     "runs": "An app we host at home",
-    "what": "Routines, workouts and body weight. Its tools come with the app itself.",
-    "connector": "opengym",
+    "what": "Routines, workouts and body weight. Link your openGym account once and its tools appear.",
+    "connector": "family-tools",
+    "tools": "^gym_",
     "optional": true
   },
   {

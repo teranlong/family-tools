@@ -18,6 +18,17 @@ export function toolsIn (source) {
   return found
 }
 
+// Tools the server forwards from another app (openGym): their list is a file beside the code, not decorated functions.
+export function proxied (dir) {
+  const file = join(dir, 'gym', 'tools.json')
+  if (!existsSync(file)) return []
+  return JSON.parse(read(file)).map(t => ({
+    name: `gym_${t.name}`,
+    access: t.annotations?.readOnlyHint ? 'read' : t.annotations?.destructiveHint ? 'delete' : 'write',
+    about: t.description.trim().replace(/\s+/g, ' ').split(/(?<=\.) (?=[A-Z])/)[0]
+  }))
+}
+
 if (process.argv[1] === join(repo, 'scripts', 'sync-tools.mjs')) {
   const infra = resolve(process.argv[2] ?? join(repo, '..', 'infrastructure'))
   if (!existsSync(infra)) { console.error(`no infrastructure checkout at ${infra}`); process.exit(1) }
@@ -26,7 +37,7 @@ if (process.argv[1] === join(repo, 'scripts', 'sync-tools.mjs')) {
     if (!c.tools_from) continue
     const dir = join(infra, c.tools_from)
     out[id] = readdirSync(dir).filter(f => f.endsWith('.py')).flatMap(f => toolsIn(read(join(dir, f))))
-      .sort((a, b) => a.name.localeCompare(b.name))
+      .concat(proxied(dir)).sort((a, b) => a.name.localeCompare(b.name))
     console.log(`${id}: ${out[id].length} tools`)
   }
   writeFileSync(join(repo, 'data', 'tools.json'), JSON.stringify(out, null, 2) + '\n')

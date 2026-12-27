@@ -39,7 +39,7 @@ export function familyFolder (target) {
   const apps = catalog.apps.map(a => `| ${a.title} | ${a.connector === 'family-tools' ? 'the Family tools app' : a.name}${a.skills.length ? `, \`${a.skills.map(id => `03-Skills/${id}/SKILL.md`).join('`, `')}\`` : ''} |`)
   writeFileSync(join(target, 'FAMILY-INDEX.md'), `# Family index
 
-Read this first, then open only what the question needs. Setup: https://teranlong.github.io/family-tools/
+Read this first, then open only what the question needs. Setup: https://setup.teranlong.com/
 
 | About | Where to look |
 |---|---|
