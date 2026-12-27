@@ -370,18 +370,11 @@
         "title": "Gemini app (Android assistant)",
         "steps": [
           "Ask Teran first: the connector needs your return address allowed.",
-          "Optional: create a skill by uploading each SKILL.md.",
-          "On the phone, pick the app with @."
+          "On gemini.google.com: Settings, Connected Apps, Add a custom app. It then works in the phone app.",
+          "On the phone, type @ and pick the app.",
+          "Optional: Customize, Skills, Create, Upload a SKILL.md."
         ],
         "updates": "Upload the files again after a change."
-      },
-      {
-        "id": "gemini-cli",
-        "title": "Gemini CLI",
-        "steps": [
-          "gemini skills install https://github.com/teranlong/family-tools.git --path plugins/family-tools/skills"
-        ],
-        "updates": "Run it again."
       }
     ],
     "support": [
