@@ -44,15 +44,16 @@ steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to 
 - Gemini app: turn the skill or the connected app off on gemini.google.com. CLI: `gemini skills disable <name>`.
 
 ## Gemini app (phone assistant)
-The same `SKILL.md` files work, uploaded by hand: there is no marketplace and no automatic update. The connector is added on the
-web, the bridge must allow that person's Gemini return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`), and Gemini is sure to use it only when
-picked with `@`. Whether a custom connector works by voice is not stated. In November a Gemini skill did not make it call the connector
-unasked, so test before relying on it.
+No marketplace and no automatic update. Needs age 18+, the US, a personal Google account and Keep Activity on
+([custom apps](https://support.google.com/gemini/answer/17209137), [skills](https://support.google.com/gemini/answer/17094296)).
+1. Connector, on gemini.google.com only: Settings, Connected Apps, Add a custom app. It then works in the phone app. The bridge
+   must allow that person's return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`).
+2. Pick it with `@`. Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
+3. Optional skills (web): Customize, Skills, Create, Upload. Only `meal-planner` and `grocery-order` are worth it: the others
+   need Claude or openGym.
 
 ## Gemini CLI
-The connector is an entry in `~/.gemini/settings.json`. A Gemini *extension* could bundle it with the skills, but only from a repo
-whose root holds `gemini-extension.json`, so not from this one. Google has replaced Gemini CLI with Antigravity for unpaid and
-Google One users ([docs](https://geminicli.com/docs/cli/skills/)), so don't build further on it without checking. Not tried here.
+Don't use it: it refuses free individual accounts (`IneligibleTierError`, tried 2026-12) and Google points them to Antigravity.
 
 ## If you installed family-kitchen
 The old name stops working: a renamed marketplace can't be migrated. Remove the old one (`claude plugin uninstall
