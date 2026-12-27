@@ -64,7 +64,7 @@ function geminiSetup (catalog, connector) {
     const lines = step.lines.map(l => `<p>${esc(l)}</p>`)
     if (step.copy) lines.splice(Math.min(lines.length, 2), 0, copy(step.copy.replace('{{address}}', connector[g.connector].url)))
     const files = (step.skills ?? []).map(id => button(skill(id).url, `${skill(id).title} file`)).join('')
-    return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}${files}`
+    return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url.replace('{{address}}', encodeURIComponent(connector[g.connector].url)), step.link.text) : ''}${lines.join('')}${files}`
   }).join('')
   return `<p>${esc(g.intro)}</p>${steps}${checkCard(catalog, g.steps.flatMap(x => x.skills ?? []), 'Type @ and pick the app first. ')}`
 }
