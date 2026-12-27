@@ -40,7 +40,7 @@ function renderSetup (catalog, connector) {
   const shut = (title, body) => `<details class="card"><summary>${title}</summary>${body}</details>`
   const extras = s.extras.map(x => shut(esc(x.title), button(x.link.url, x.link.text) + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
   const claude = `<p>${esc(s.intro)}</p>${steps}${checkCard(catalog)}
-${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>`)}${extras}
+${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p><p>Box not filled in? Choose Add custom connector and paste this address.</p>${copy(connector[s.connector].url)}`)}${extras}
 ${catalog.platforms.get.map(p => shut(esc(p.title), `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`)).join('')}`
   return `<p>Which assistant do you use?</p>${assistant('claude', 'Claude', claude)}${assistant('gemini', 'Gemini', geminiSetup(catalog, connector))}
 <button class="go wide" id="done">I have done this: show me what I have</button>`
