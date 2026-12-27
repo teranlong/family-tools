@@ -44,7 +44,7 @@ steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to 
 - Gemini app: turn the skill or the connected app off on gemini.google.com. CLI: `gemini skills disable <name>`.
 
 ## Gemini app (phone assistant)
-Steps for people: [the setup page, "Using Gemini"](https://teranlong.github.io/family-tools/#gemini).
+Steps for people: [the setup page, Gemini](https://teranlong.github.io/family-tools/#gemini).
 Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skills](https://support.google.com/gemini/answer/17094296).
 - The bridge must allow each person's Gemini return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`).
 - Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).

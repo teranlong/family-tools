@@ -38,11 +38,24 @@ function renderSetup (catalog, connector) {
   }).join('')
   const shut = (title, body) => `<details class="card"><summary>${title}</summary>${body}</details>`
   const extras = s.extras.map(x => shut(esc(x.title), button(installLink(connector[x.connector]), 'Add to Claude') + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
-  return `${geminiSetup(catalog, connector)}<p>${esc(s.intro)}</p>${steps}<button class="go wide" id="done">I have done this: show me what I have</button>
-${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>`)}${extras}`
+  const claude = `<p>${esc(s.intro)}</p>${steps}${checkCard(catalog)}
+${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>`)}${extras}
+${catalog.platforms.get.map(p => shut(esc(p.title), `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`)).join('')}`
+  return `<p>Which assistant do you use?</p>${assistant('claude', 'Claude', claude)}${assistant('gemini', 'Gemini', geminiSetup(catalog, connector))}
+<button class="go wide" id="done">I have done this: show me what I have</button>`
 }
 
-// The same steps for the Gemini app, folded away: most people use Claude.
+// A prompt that makes the assistant test its own setup and report a checklist.
+function checkCard (catalog, ids, before = '') {
+  const c = catalog.platforms.setup.check
+  const names = catalog.plugins.flatMap(p => p.skills).filter(s => !ids || ids.includes(s.id)).map(s => s.title).join(', ')
+  return `<div class="card check"><h3>\u2705 ${esc(c.title)}</h3><p>${esc(before + c.line)}</p>${copy(c.prompt.replace('{{skills}}', names))}</div>`
+}
+
+// One top-level drop-down per assistant, each in its own color.
+const assistant = (id, name, body) => `<details class="assistant" id="${id}"><summary><b>${name}</b></summary>${body}</details>`
+
+// The same steps for the Gemini app.
 function geminiSetup (catalog, connector) {
   const g = catalog.platforms.setup.gemini
   const skill = id => catalog.plugins.flatMap(p => p.skills).find(s => s.id === id)
@@ -52,7 +65,7 @@ function geminiSetup (catalog, connector) {
     const files = (step.skills ?? []).map(id => button(skill(id).url, `${skill(id).title} file`)).join('')
     return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}${files}`
   }).join('')
-  return `<details id="gemini"><summary><b>${esc(g.title)}</b></summary><p>${esc(g.intro)}</p>${steps}</details>`
+  return `<p>${esc(g.intro)}</p>${steps}${checkCard(catalog, g.steps.flatMap(x => x.skills ?? []), 'Type @ and pick the app first. ')}`
 }
 
 export function renderSite (catalog) {
@@ -64,13 +77,11 @@ export function renderSite (catalog) {
   const connectors = catalog.connectors.map(c => card(`${esc(c.icon)} ${esc(c.title)}`, c.what,
     row('Sign in', c.signIn) + row('Address', c.url) +
     (c.tools.length ? card(`${c.tools.length} tools`, '', c.tools.map(t => `<p><code>${esc(t.name)}</code> <small>${esc(t.access)}</small><br>${esc(t.about)}</p>`).join('')) : ''), `c-${c.id}`))
-  const get = catalog.platforms.get.map(p => card(esc(p.title), '', `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`))
   return read(join(repo, 'scripts', 'site.template.html'))
     .replace('{{version}}', () => esc(catalog.plugins.map(p => `${p.name} ${p.version}`).join(', ')))
     .replace('{{about}}', () => esc(catalog.plugins.map(p => p.description).join(' ')))
     .replace('{{map}}', () => renderMap(catalog, connector))
     .replace('{{skills}}', () => skills.join('\n'))
     .replace('{{connectors}}', () => connectors.join('\n'))
-    .replace('{{get}}', () => get.join('\n'))
     .replace('{{setup}}', () => renderSetup(catalog, connector))
 }

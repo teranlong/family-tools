@@ -124,7 +124,6 @@
       }
     ],
     "gemini": {
-      "title": "Using Gemini instead of Claude?",
       "intro": "For age 18+, in the US, with a personal Google account and Keep Activity on. Gemini has no plugins, so there is no automatic update.",
       "connector": "family-tools",
       "steps": [
@@ -160,6 +159,11 @@
           ]
         }
       ]
+    },
+    "check": {
+      "title": "Check my setup",
+      "line": "Paste this to your assistant. It only looks, and answers with a checklist.",
+      "prompt": "Check my Family tools setup. Only read: change, add and order nothing.\nTry each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.\n1. Family tools is connected\n2. My meal plan for this week\n3. My shopping list\n4. One of my recipes\n5. Family trips\n6. These skills are installed: {{skills}}\n7. My grocery store sign-in (only if I order from a Kroger store)\n8. No app, connector or tool is added twice"
     }
   }
 }
