@@ -70,11 +70,13 @@ test('the family folder is rewritten without touching what the family wrote', ()
   const dir = mkdtempSync(join(tmpdir(), 'family-'))
   try {
     familyFolder(dir)
-    writeFileSync(join(dir, 'context', 'about-us.md'), 'ours')
-    writeFileSync(join(dir, 'skills', 'meal-planner', 'SKILL.md'), 'old')
+    writeFileSync(join(dir, '01-Context', 'about-us.md'), 'ours')
+    writeFileSync(join(dir, '02-Playbooks', 'packing.md'), '# Packing for a trip\n')
+    writeFileSync(join(dir, '03-Skills', 'meal-planner', 'SKILL.md'), 'old')
     familyFolder(dir)
-    assert.equal(readFileSync(join(dir, 'context', 'about-us.md'), 'utf8'), 'ours')
-    assert.match(readFileSync(join(dir, 'skills', 'meal-planner', 'SKILL.md'), 'utf8'), /name: meal-planner/)
+    assert.equal(readFileSync(join(dir, '01-Context', 'about-us.md'), 'utf8'), 'ours')
+    assert.match(readFileSync(join(dir, '03-Skills', 'meal-planner', 'SKILL.md'), 'utf8'), /name: meal-planner/)
+    assert.match(readFileSync(join(dir, 'FAMILY-INDEX.md'), 'utf8'), /Packing for a trip \| `02-Playbooks\/packing.md`/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 

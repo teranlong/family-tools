@@ -51,8 +51,9 @@ Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skil
 - Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude or openGym.
 
 ## Family folder
-For a synced drive (OneDrive or Google Drive): `node scripts/family-folder.mjs "<folder>"`. It rewrites the skills and leaves
-`context/`, the family's own notes, alone. Run it again after a release. Gemini can read Google Drive but not OneDrive.
+For Google Drive, which Gemini can read: `node scripts/family-folder.mjs "<My Drive>/_FamilyHub"`. It rewrites the index and
+`03-Skills/`, and leaves the family's own `01-Context/` and `02-Playbooks/` alone. Run it again after a release, or after adding a
+file there. Share the folder as Viewer.
 
 ## Gemini CLI
 Don't use it: it refuses free individual accounts (`IneligibleTierError`, tried 2026-12) and Google points them to Antigravity.
