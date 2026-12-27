@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.13",
+      "version": "0.3.14",
       "released": "2026-12-27",
       "description": "Our tools for your assistant. Plan meals in Mealie, set up a notes vault that files itself, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
@@ -67,10 +67,14 @@
           "when": "the user shares an Instagram reel, TikTok or YouTube workout link and asks what the moves are or wants it saved as a routine.",
           "example": "What are the moves in this reel? Save it as a routine",
           "needs": [
-            "opengym"
+            "family-tools"
           ],
           "optional": true,
-          "tools": [],
+          "tools": [
+            "gym_status",
+            "gym_search_exercises",
+            "gym_create_routine"
+          ],
           "uses": [],
           "path": "plugins/family-tools/skills/reel-to-routine/SKILL.md",
           "url": "https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/reel-to-routine/SKILL.md"
@@ -117,13 +121,14 @@
       "id": "family-tools",
       "title": "Family tools",
       "icon": "🍲",
-      "what": "The family's own tools. Recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. Family members can also see and suggest vacation ideas.",
-      "signIn": "Google, then Allow. Groceries also need your own Kroger account, linked once.",
+      "what": "The family's own tools. Recipes, meal plans, shopping lists and, where there is a Kroger-family store, a cart you approve. Workouts in openGym, if you use it. Family members can also see and suggest vacation ideas.",
+      "signIn": "Google, then Allow. Groceries and openGym each need your own account there, linked once.",
       "apps": [
         "Mealie",
-        "Kroger"
+        "Kroger",
+        "openGym"
       ],
-      "url": "https://mealie-mcp.tail9df51c.ts.net/mcp",
+      "url": "https://tools.teranlong.com/mcp",
       "bundled": true,
       "tools": [
         {
@@ -185,6 +190,101 @@
           "name": "get_workflow",
           "access": "read",
           "about": "The routine for a task."
+        },
+        {
+          "name": "gym_create_routine",
+          "access": "write",
+          "about": "Create a routine in the user's openGym plan (it syncs to all their devices), e.g. \"squat 5 × 5 at 100 kg, plank 3 × 60 s, Tuesdays and Fridays\"."
+        },
+        {
+          "name": "gym_delete_routine",
+          "access": "delete",
+          "about": "Delete a routine from the plan, and from every weekday and date it was planned on."
+        },
+        {
+          "name": "gym_estimate_1rm",
+          "access": "read",
+          "about": "Estimate one-rep max using Epley, Brzycki or Lombardi formulas."
+        },
+        {
+          "name": "gym_get_bodyweight",
+          "access": "read",
+          "about": "Get the body-weight log: one entry per day, chronological, with the day's weight, current goal, deltas vs goal (signed positive = above goal), and a latest summary."
+        },
+        {
+          "name": "gym_get_measurements",
+          "access": "read",
+          "about": "Get the body measurements logged on the Measurements screen: one entry per day, oldest first, with the fields measured that day (a field not measured is absent, never 0) and the day's note, plus `change` per field between its first and last reading in the window and the `latest` entry."
+        },
+        {
+          "name": "gym_get_programme",
+          "access": "read",
+          "about": "Show the user's programmes: routines run as a block of 1 to 16 calendar weeks, each week with optional targets (a %1RM per exercise, an RPE per exercise or for the whole week, a deload week). `running` is the one in progress, or null: its current week (1-based) of how many, whether it is paused or done, and this week's targets."
+        },
+        {
+          "name": "gym_get_routine",
+          "access": "read",
+          "about": "Get the full exercise list for a single routine (the same view the routine editor shows)."
+        },
+        {
+          "name": "gym_get_week_plan",
+          "access": "read",
+          "about": "Show the user's training plan. `days` is the authoritative answer to \"what is planned when\": the next seven dates from today with the routines planned for each (a date can hold several — a combined day) and how each was decided: a coach-week session (\"coach\"), a session the user pinned to that date (\"pinned\"), a one-off routine override (\"override\"), a \"rest\" override (\"rest_override\"), the weekday plan (\"weekday\") or nothing (\"rest\"). `coach_week` is the current coach week when one is running (a week written by an external planner through the API, never by the app): its sessions are done IN ORDER on whatever days the user trains (no weekday attached), the first undone one is today's session, a session can be pinned to a date, and `waiting` means the week starts on `starts_on`. `weekdays` is the user's own weekly plan keyed by JS getDay() (Sunday=0 … Saturday=6, the openGym state convention) — in a coach week it holds only the routines the user planned themselves, which ride along beside the coach-week session."
+        },
+        {
+          "name": "gym_get_workout",
+          "access": "read",
+          "about": "Get the full breakdown of one workout: every exercise, its mode (reps/time/cardio), the target, and per-set labels (e.g. \"5 @ 60 kg\", \"1:30 · 20 kg\"), and form_videos: how many sets the user filmed (a count only; the videos are never shared)."
+        },
+        {
+          "name": "gym_list_routines",
+          "access": "read",
+          "about": "List the workout routines saved in the user's openGym profile (the same list the Plan screen shows)."
+        },
+        {
+          "name": "gym_list_workouts",
+          "access": "read",
+          "about": "List recent finished workouts, newest first."
+        },
+        {
+          "name": "gym_log_workout",
+          "access": "write",
+          "about": "Log a workout the user describes into their openGym history (it syncs to all their devices)."
+        },
+        {
+          "name": "gym_muscle_balance",
+          "access": "read",
+          "about": "Show which muscles the user has trained in a period, ranked by \"effective sets\" (volume in kg is intentionally not used — 100 kg leg press vs 12 kg lateral raise say nothing about which muscle worked harder)."
+        },
+        {
+          "name": "gym_preview_session",
+          "access": "read",
+          "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
+        },
+        {
+          "name": "gym_search_exercises",
+          "access": "read",
+          "about": "Search openGym's exercise library (the built-in catalogue plus the user's own exercises) by name, muscle or equipment, e.g. \"romanian deadlift\", \"rear delt dumbbell\", \"pull-up bar\"."
+        },
+        {
+          "name": "gym_status",
+          "access": "read",
+          "about": "Workouts (openGym): is this person's account linked? If not, give them link_url."
+        },
+        {
+          "name": "gym_unlink",
+          "access": "write",
+          "about": "Remove this person's stored openGym sign-in."
+        },
+        {
+          "name": "gym_update_folder",
+          "access": "write",
+          "about": "Rename a routine folder or set its description, the one line saying what belongs in it (list_routines `folders` shows both)."
+        },
+        {
+          "name": "gym_update_routine",
+          "access": "write",
+          "about": "Change a routine: rename it, replace its exercise list, append exercises, or move it to other weekdays."
         },
         {
           "name": "import_recipe",
@@ -309,19 +409,6 @@
         "Microsoft 365"
       ],
       "url": null,
-      "bundled": false,
-      "tools": []
-    },
-    {
-      "id": "opengym",
-      "title": "openGym",
-      "icon": "🏋️",
-      "what": "Your training log: routines, workouts and body weight. Optional.",
-      "signIn": "openGym’s own passkey, after an invite. On free Claude it needs the one connector slot.",
-      "apps": [
-        "openGym"
-      ],
-      "url": "https://opengym.tail9df51c.ts.net/mcp",
       "bundled": false,
       "tools": []
     }
@@ -546,10 +633,106 @@
       "title": "Workouts",
       "name": "openGym",
       "runs": "An app we host at home",
-      "what": "Routines, workouts and body weight. Its tools come with the app itself.",
-      "connector": "opengym",
+      "what": "Routines, workouts and body weight. Link your openGym account once and its tools appear.",
+      "connector": "family-tools",
+      "tools": [
+        {
+          "name": "gym_create_routine",
+          "access": "write",
+          "about": "Create a routine in the user's openGym plan (it syncs to all their devices), e.g. \"squat 5 × 5 at 100 kg, plank 3 × 60 s, Tuesdays and Fridays\"."
+        },
+        {
+          "name": "gym_delete_routine",
+          "access": "delete",
+          "about": "Delete a routine from the plan, and from every weekday and date it was planned on."
+        },
+        {
+          "name": "gym_estimate_1rm",
+          "access": "read",
+          "about": "Estimate one-rep max using Epley, Brzycki or Lombardi formulas."
+        },
+        {
+          "name": "gym_get_bodyweight",
+          "access": "read",
+          "about": "Get the body-weight log: one entry per day, chronological, with the day's weight, current goal, deltas vs goal (signed positive = above goal), and a latest summary."
+        },
+        {
+          "name": "gym_get_measurements",
+          "access": "read",
+          "about": "Get the body measurements logged on the Measurements screen: one entry per day, oldest first, with the fields measured that day (a field not measured is absent, never 0) and the day's note, plus `change` per field between its first and last reading in the window and the `latest` entry."
+        },
+        {
+          "name": "gym_get_programme",
+          "access": "read",
+          "about": "Show the user's programmes: routines run as a block of 1 to 16 calendar weeks, each week with optional targets (a %1RM per exercise, an RPE per exercise or for the whole week, a deload week). `running` is the one in progress, or null: its current week (1-based) of how many, whether it is paused or done, and this week's targets."
+        },
+        {
+          "name": "gym_get_routine",
+          "access": "read",
+          "about": "Get the full exercise list for a single routine (the same view the routine editor shows)."
+        },
+        {
+          "name": "gym_get_week_plan",
+          "access": "read",
+          "about": "Show the user's training plan. `days` is the authoritative answer to \"what is planned when\": the next seven dates from today with the routines planned for each (a date can hold several — a combined day) and how each was decided: a coach-week session (\"coach\"), a session the user pinned to that date (\"pinned\"), a one-off routine override (\"override\"), a \"rest\" override (\"rest_override\"), the weekday plan (\"weekday\") or nothing (\"rest\"). `coach_week` is the current coach week when one is running (a week written by an external planner through the API, never by the app): its sessions are done IN ORDER on whatever days the user trains (no weekday attached), the first undone one is today's session, a session can be pinned to a date, and `waiting` means the week starts on `starts_on`. `weekdays` is the user's own weekly plan keyed by JS getDay() (Sunday=0 … Saturday=6, the openGym state convention) — in a coach week it holds only the routines the user planned themselves, which ride along beside the coach-week session."
+        },
+        {
+          "name": "gym_get_workout",
+          "access": "read",
+          "about": "Get the full breakdown of one workout: every exercise, its mode (reps/time/cardio), the target, and per-set labels (e.g. \"5 @ 60 kg\", \"1:30 · 20 kg\"), and form_videos: how many sets the user filmed (a count only; the videos are never shared)."
+        },
+        {
+          "name": "gym_list_routines",
+          "access": "read",
+          "about": "List the workout routines saved in the user's openGym profile (the same list the Plan screen shows)."
+        },
+        {
+          "name": "gym_list_workouts",
+          "access": "read",
+          "about": "List recent finished workouts, newest first."
+        },
+        {
+          "name": "gym_log_workout",
+          "access": "write",
+          "about": "Log a workout the user describes into their openGym history (it syncs to all their devices)."
+        },
+        {
+          "name": "gym_muscle_balance",
+          "access": "read",
+          "about": "Show which muscles the user has trained in a period, ranked by \"effective sets\" (volume in kg is intentionally not used — 100 kg leg press vs 12 kg lateral raise say nothing about which muscle worked harder)."
+        },
+        {
+          "name": "gym_preview_session",
+          "access": "read",
+          "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
+        },
+        {
+          "name": "gym_search_exercises",
+          "access": "read",
+          "about": "Search openGym's exercise library (the built-in catalogue plus the user's own exercises) by name, muscle or equipment, e.g. \"romanian deadlift\", \"rear delt dumbbell\", \"pull-up bar\"."
+        },
+        {
+          "name": "gym_status",
+          "access": "read",
+          "about": "Workouts (openGym): is this person's account linked? If not, give them link_url."
+        },
+        {
+          "name": "gym_unlink",
+          "access": "write",
+          "about": "Remove this person's stored openGym sign-in."
+        },
+        {
+          "name": "gym_update_folder",
+          "access": "write",
+          "about": "Rename a routine folder or set its description, the one line saying what belongs in it (list_routines `folders` shows both)."
+        },
+        {
+          "name": "gym_update_routine",
+          "access": "write",
+          "about": "Change a routine: rename it, replace its exercise list, append exercises, or move it to other weekdays."
+        }
+      ],
       "optional": true,
-      "tools": [],
       "skills": [
         "reel-to-routine"
       ]
@@ -686,10 +869,13 @@
       "extras": [
         {
           "title": "Gym (openGym), if you use it",
-          "connector": "opengym",
+          "link": {
+            "text": "Link openGym",
+            "url": "https://tools.teranlong.com/gym/link"
+          },
           "lines": [
-            "It is a second connector. Get your openGym invite first.",
-            "Add it, tap Connect, sign in, and tick what the assistant may see and change."
+            "Same connection, one extra step. Get your openGym invite and sign in to openGym first.",
+            "Tap the button, sign in, and tick what the assistant may see and change. Then refresh or reconnect Family tools."
           ]
         }
       ],
@@ -739,7 +925,7 @@
       "check": {
         "title": "Check my setup",
         "line": "Paste this to your assistant. It only looks, and answers with a checklist.",
-        "prompt": "Check my Family tools setup. Only read: change, add and order nothing.\nTry each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.\n1. Family tools is connected\n2. My meal plan for this week\n3. My shopping list\n4. One of my recipes\n5. Family trips\n6. These skills are installed: {{skills}}\n7. My grocery store sign-in (only if I order from a Kroger store)\n8. No app, connector or tool is added twice"
+        "prompt": "Check my Family tools setup. Only read: change, add and order nothing.\nTry each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.\n1. Family tools is connected\n2. My meal plan for this week\n3. My shopping list\n4. One of my recipes\n5. Family trips\n6. These skills are installed: {{skills}}\n7. My grocery store sign-in (only if I order from a Kroger store)\n8. My openGym routines (only if I use openGym)\n9. No app, connector or tool is added twice"
       }
     }
   }
