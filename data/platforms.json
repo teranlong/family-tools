@@ -124,7 +124,7 @@
       }
     ],
     "gemini": {
-      "intro": "For age 18+, in the US, with a personal Google account and Keep Activity on. Gemini has no plugins, so there is no automatic update.",
+      "intro": "Gemini has no plugins, so we build the same skills into a shared “Family assistant” folder in our cloud drive, remade from the same source as the plugin.",
       "connector": "family-tools",
       "steps": [
         {
@@ -155,7 +155,7 @@
             "grocery-order"
           ],
           "lines": [
-            "They teach Gemini how we plan and shop. On a computer: open each file below and download it, then on gemini.google.com go to Customize, Skills, Create, Upload."
+            "They teach Gemini how we plan and shop. On a computer: take them from the folder’s skills (or download each file below), then on gemini.google.com go to Customize, Skills, Create, Upload."
           ]
         }
       ]
