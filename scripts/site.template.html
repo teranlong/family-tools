@@ -40,7 +40,7 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 .chip{font:inherit;font-size:.9rem;color:inherit;background:var(--tint);border:0;border-radius:20px;padding:6px 12px;margin:0 6px 6px 0;cursor:pointer}
 .card h3 i{font-style:normal;background:var(--tint);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
-.wide{width:100%;margin:4px 0 8px}.card p{margin:8px 0 0}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+#gemini h3{margin:18px 0 0}#gemini>p{margin-bottom:0}.wide{width:100%;margin:4px 0 8px}.card p{margin:8px 0 0}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
 .copy button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;padding:0 14px}
 #ready{background:var(--tint);border-radius:14px;padding:12px 16px;margin-bottom:10px}#ready[hidden]{display:none}
 </style>
@@ -109,6 +109,7 @@ for (const chip of document.querySelectorAll('.chip')) {
   })
 }
 if (done || location.hash === '#done') finish()
+if (location.hash === '#gemini') { show('setup'); document.getElementById('gemini').open = true }
 </script>
 </body>
 </html>

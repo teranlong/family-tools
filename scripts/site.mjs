@@ -38,8 +38,21 @@ function renderSetup (catalog, connector) {
   }).join('')
   const shut = (title, body) => `<details class="card"><summary>${title}</summary>${body}</details>`
   const extras = s.extras.map(x => shut(esc(x.title), button(installLink(connector[x.connector]), 'Add to Claude') + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
-  return `<p>${esc(s.intro)}</p>${steps}<button class="go wide" id="done">I have done this: show me what I have</button>
+  return `${geminiSetup(catalog, connector)}<p>${esc(s.intro)}</p>${steps}<button class="go wide" id="done">I have done this: show me what I have</button>
 ${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p>`)}${extras}`
+}
+
+// The same steps for the Gemini app, folded away: most people use Claude.
+function geminiSetup (catalog, connector) {
+  const g = catalog.platforms.setup.gemini
+  const skill = id => catalog.plugins.flatMap(p => p.skills).find(s => s.id === id)
+  const steps = g.steps.map((step, n) => {
+    const lines = step.lines.map(l => `<p>${esc(l)}</p>`)
+    if (step.copy) lines.splice(Math.min(lines.length, 2), 0, copy(step.copy.replace('{{address}}', connector[g.connector].url)))
+    const files = (step.skills ?? []).map(id => button(skill(id).url, `${skill(id).title} file`)).join('')
+    return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}${files}`
+  }).join('')
+  return `<details id="gemini"><summary><b>${esc(g.title)}</b></summary><p>${esc(g.intro)}</p>${steps}</details>`
 }
 
 export function renderSite (catalog) {

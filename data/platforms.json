@@ -41,17 +41,6 @@
         "/plugin > Marketplaces: turn on auto-update (off by default)"
       ],
       "updates": "At start-up, once auto-update is on."
-    },
-    {
-      "id": "gemini-app",
-      "title": "Gemini app (Android assistant)",
-      "steps": [
-        "Ask Teran first: the connector needs your return address allowed.",
-        "On gemini.google.com: Settings, Connected Apps, Add a custom app. It then works in the phone app.",
-        "On the phone, type @ and pick the app.",
-        "Optional: Customize, Skills, Create, Upload a SKILL.md."
-      ],
-      "updates": "Upload the files again after a change."
     }
   ],
   "support": [
@@ -133,6 +122,44 @@
           "Add it, tap Connect, sign in, and tick what the assistant may see and change."
         ]
       }
-    ]
+    ],
+    "gemini": {
+      "title": "Using Gemini instead of Claude?",
+      "intro": "For age 18+, in the US, with a personal Google account and Keep Activity on. Gemini has no plugins, so there is no automatic update.",
+      "connector": "family-tools",
+      "steps": [
+        {
+          "title": "Add the app",
+          "link": {
+            "text": "Open Gemini",
+            "url": "https://gemini.google.com"
+          },
+          "copy": "{{address}}",
+          "lines": [
+            "On the website, not the phone app: Settings, Connected Apps, then under Custom apps, Add a custom app.",
+            "Paste this address, tap Next, sign in with your family Google account and tap Allow.",
+            "Already added it (it may be called Mealie)? Skip this step.",
+            "“The Google redirect URL was rejected” means Teran has to allow your account first: tell him."
+          ]
+        },
+        {
+          "title": "Try it on your phone",
+          "copy": "What is on my meal plan this week?",
+          "lines": [
+            "In the Gemini app, type @ and pick the app (Gemini only surely uses it when you do), then ask:"
+          ]
+        },
+        {
+          "title": "Add the two skills (optional)",
+          "skills": [
+            "meal-planner",
+            "grocery-order"
+          ],
+          "lines": [
+            "They teach Gemini how we plan and shop. On a computer: open each file below and download it, then on gemini.google.com go to Customize, Skills, Create, Upload."
+          ]
+        }
+      ]
+    }
   }
 }

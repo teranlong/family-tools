@@ -44,13 +44,11 @@ steps (`data/platforms.json` `setup`); `teranlong/infrastructure` pages link to 
 - Gemini app: turn the skill or the connected app off on gemini.google.com. CLI: `gemini skills disable <name>`.
 
 ## Gemini app (phone assistant)
-No marketplace and no automatic update. Needs age 18+, the US, a personal Google account and Keep Activity on
-([custom apps](https://support.google.com/gemini/answer/17209137), [skills](https://support.google.com/gemini/answer/17094296)).
-1. Connector, on gemini.google.com only: Settings, Connected Apps, Add a custom app. It then works in the phone app. The bridge
-   must allow that person's return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`).
-2. Pick it with `@`. Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
-3. Optional skills (web): Customize, Skills, Create, Upload. Only `meal-planner` and `grocery-order` are worth it: the others
-   need Claude or openGym.
+Steps for people: [the setup page, "Using Gemini"](https://teranlong.github.io/family-tools/#gemini).
+Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skills](https://support.google.com/gemini/answer/17094296).
+- The bridge must allow each person's Gemini return address (`apps/mealie/STARTUP.md` in `teranlong/infrastructure`).
+- Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
+- Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude or openGym.
 
 ## Gemini CLI
 Don't use it: it refuses free individual accounts (`IneligibleTierError`, tried 2026-12) and Google points them to Antigravity.
