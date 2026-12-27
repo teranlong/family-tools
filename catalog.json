@@ -5,9 +5,9 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.10",
-      "released": "2026-12-25",
-      "description": "Our tools for your assistant. Plan meals in Mealie, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
+      "version": "0.3.11",
+      "released": "2026-12-27",
+      "description": "Our tools for your assistant. Plan meals in Mealie, set up a notes vault that files itself, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
         "family-tools"
       ],
@@ -74,13 +74,13 @@
         },
         {
           "id": "setup-vault",
-          "title": "Personal vault",
+          "title": "Context plan",
           "icon": "🗂️",
-          "summary": "Set up a personal notes vault in Google Drive and keep it tidy.",
-          "when": "the user says \"set up my vault\", wants a place for their notes, or asks to save something to their vault.",
+          "summary": "Set up a self-organizing notes vault in Google Drive or OneDrive, with rules for where everything goes and a visual plan.",
+          "when": "the user says \"set up my vault\", wants a home for notes, documents or decisions, asks where something should go, asks to save something or tidy their vault, or says \"core-check\".",
           "example": "Set up my vault",
           "needs": [
-            "google-drive"
+            "cloud-files"
           ],
           "optional": false,
           "tools": [],
@@ -294,13 +294,14 @@
       ]
     },
     {
-      "id": "google-drive",
-      "title": "Google Drive",
+      "id": "cloud-files",
+      "title": "Google Drive or OneDrive",
       "icon": "📁",
-      "what": "Your own Drive, where your notes vault lives.",
-      "signIn": "Your Google account, in the assistant's own Drive connection.",
+      "what": "Your own cloud storage, where your notes vault lives. One of the two.",
+      "signIn": "Your Google or Microsoft account, in the assistant's own connection.",
       "apps": [
-        "Google Drive"
+        "Google Drive",
+        "Microsoft 365"
       ],
       "url": null,
       "bundled": false,
