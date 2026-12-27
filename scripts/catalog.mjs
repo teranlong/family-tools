@@ -92,6 +92,24 @@ export function buildCatalog (root) {
     }
   }
 
+  // data/contract.json is what people are already connected to: none of it may quietly change or disappear.
+  const held = json('data/contract.json')
+  const broken = m => errors.push(`data/contract.json: ${m} (people are connected to it: see AGENTS.md)`)
+  if (market.name !== held.marketplace) broken(`the marketplace must stay ${held.marketplace}`)
+  for (const name of held.plugins) if (!plugins.some(p => p.name === name)) broken(`plugin ${name} is gone`)
+  for (const p of plugins) if (!held.plugins.includes(p.name)) errors.push(`data/contract.json: add the new plugin ${p.name}`)
+  for (const [id, url] of Object.entries(held.connectors)) {
+    const by = plugins.filter(p => p.connectors.includes(id))
+    if (connectors.get(id)?.url !== url) broken(`connector ${id} must stay at ${url}`)
+    if (by.length !== 1) errors.push(`connector ${id} must be bundled by exactly one plugin, not ${by.length}: a second copy gives every tool twice`)
+  }
+  for (const p of plugins) for (const id of p.connectors) if (!held.connectors[id]) errors.push(`data/contract.json: add the new connector ${id}`)
+  for (const [id, names] of Object.entries(held.tools)) {
+    const now = new Set((connectors.get(id)?.tools ?? []).map(t => t.name))
+    for (const n of names) if (!now.has(n) && !held.retired.includes(n)) broken(`tool ${n} is gone: keep it, or list it under retired on purpose`)
+    for (const n of now) if (!names.includes(n)) errors.push(`data/contract.json: add the new tool ${n} (node scripts/sync-tools.mjs does it)`)
+  }
+
   const catalog = { schema: 1, name: market.name, repo: REPO_URL, plugins, connectors: [...connectors.values()], apps, platforms }
   return { catalog, errors }
 }

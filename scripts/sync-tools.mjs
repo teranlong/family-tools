@@ -30,4 +30,9 @@ if (process.argv[1] === join(repo, 'scripts', 'sync-tools.mjs')) {
     console.log(`${id}: ${out[id].length} tools`)
   }
   writeFileSync(join(repo, 'data', 'tools.json'), JSON.stringify(out, null, 2) + '\n')
+  // new tools join the contract by themselves; a missing one is left there, so the check stops the release
+  const file = join(repo, 'data', 'contract.json')
+  const contract = JSON.parse(read(file))
+  for (const [id, list] of Object.entries(out)) contract.tools[id] = [...new Set([...(contract.tools[id] ?? []), ...list.map(t => t.name)])].sort()
+  writeFileSync(file, JSON.stringify(contract, null, 2) + '\n')
 }

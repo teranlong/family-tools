@@ -1,0 +1,49 @@
+{
+  "about": "What people and their assistants are connected to. Changing or removing an entry breaks them: see AGENTS.md.",
+  "marketplace": "family-tools",
+  "plugins": [
+    "family-tools"
+  ],
+  "connectors": {
+    "family-tools": "https://mealie-mcp.tail9df51c.ts.net/mcp"
+  },
+  "tools": {
+    "family-tools": [
+      "add_meal_plan_entry",
+      "add_recipe_to_shopping_list",
+      "add_shopping_items",
+      "delete_meal_plan_entry",
+      "delete_recipe",
+      "delete_shopping_items",
+      "get_kitchen_context",
+      "get_meal_plan",
+      "get_recipe",
+      "get_recipe_images",
+      "get_shopping_list",
+      "get_workflow",
+      "import_recipe",
+      "kroger_choose_store",
+      "kroger_fill_cart",
+      "kroger_find_stores",
+      "kroger_get_draft",
+      "kroger_link",
+      "kroger_list_drafts",
+      "kroger_save_draft",
+      "kroger_search_products",
+      "kroger_status",
+      "kroger_unlink",
+      "list_tags_and_categories",
+      "remove_organizers",
+      "save_organizer",
+      "save_recipe",
+      "search_recipes",
+      "set_recipe_image",
+      "suggest_recipes",
+      "trip_save",
+      "trips",
+      "update_kitchen",
+      "update_shopping_items"
+    ]
+  },
+  "retired": []
+}

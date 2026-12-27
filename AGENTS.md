@@ -16,12 +16,29 @@ never use GitHub's merge button or
 `gh pr merge`, which record the account's own email. Once the checks pass, fast-forward instead:
 `git fetch && git rebase origin/main`, then `git push origin HEAD:main` (the pull request closes itself).
 
-## Layers: where a new thing goes
-Split only with a direct reason; every extra install or sign-in is a step for family.
-- **One** marketplace, **one** family plugin, **one** family connector (`Family tools`). A family feature is a tool in that connector
-  plus, if needed, a skill in that plugin. Keep routines in the connector when possible: Gemini gets those without re-uploading.
-- Reasons to split: a different audience (Teran's own tools: never in this repo), a separate app with its own access (openGym: its
-  own connector, described in `data/connectors.json`, not bundled in `.mcp.json`), or a vendor's connector (Drive, Gmail).
+## The durable pattern
+People connect once. Everything behind that connection may change.
+
+**Permanent** (in `data/contract.json`; the check refuses a change): the marketplace name, plugin names, each connector's id and
+address, and tool names. Changing one costs every user a setup step or breaks their permissions.
+**Free to change:** what runs behind an address and where, skills and their wording, new tools, pages, generated folders.
+
+1. **One front door.** One marketplace, one core plugin, one connector (`Family tools`). Only one plugin bundles a connector.
+2. **Addresses are ours and name a role** (`tools.<our domain>`), never a host, a tailnet or a product, so the hosting can move.
+   The current `ts.net` address breaks this and is to be replaced before more people connect.
+3. **A new feature is a module in that connector**, not a new connector: its tools, a skill if needed, an entry in `data/apps.json`.
+   A third-party app (openGym) goes behind it too, linked once per person, like Kroger.
+4. **Optional means per person, on the server:** unlinked features stay out of the way. No extra install.
+5. **Tool names** are stable. New ones start with the feature (`gym_log_workout`). Retire one only by listing it under `retired`.
+6. **Keep old names working.** Add the new thing, move people, then retire the old.
+7. **One source, generated views:** the site and the Drive folder are built from this repo; never edit their output.
+
+### Splitting later
+- **A second plugin** (skills only, using the same connector) is cheap: only people who want it install it. A skill that moves
+  there disappears for everyone else.
+- **A second connector** is not free: everyone using those tools adds it and signs in once, and free Claude allows only one. Split
+  only for a different audience or a different trust level. Teran's own tools never belong in this repo.
+- Never rename the marketplace or a plugin: installs do not follow.
 - Finance and anything private never goes in a shared plugin.
 
 ## Rules

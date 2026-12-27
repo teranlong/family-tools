@@ -85,3 +85,11 @@ test('every tool and skill shows up under an app', () => {
   assert.equal(apps.flatMap(a => a.tools).length, connectors.flatMap(c => c.tools).length)
   assert.equal(apps.flatMap(a => a.skills).length, plugins.flatMap(p => p.skills).length)
 })
+
+test('a connector address or tool that people use cannot quietly change', () => {
+  const held = JSON.parse(readFileSync(join(repo, 'data', 'contract.json'), 'utf8'))
+  const { connectors, name } = buildCatalog(repo).catalog
+  assert.equal(name, held.marketplace)
+  for (const [id, url] of Object.entries(held.connectors)) assert.equal(connectors.find(c => c.id === id).url, url)
+  assert.ok(held.tools['family-tools'].length >= 34)
+})
