@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.11",
+      "version": "0.3.12",
       "released": "2026-12-27",
       "description": "Our tools for your assistant. Plan meals in Mealie, set up a notes vault that files itself, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
@@ -77,7 +77,7 @@
           "title": "Context plan",
           "icon": "🗂️",
           "summary": "Set up a self-organizing notes vault in Google Drive or OneDrive, with rules for where everything goes and a visual plan.",
-          "when": "the user says \"set up my vault\", wants a home for notes, documents or decisions, asks where something should go, asks to save something or tidy their vault, or says \"core-check\".",
+          "when": "the user says \"set up my vault\", wants a home for notes, documents or decisions, asks where something should go, asks to save something, tidy their vault or review their setup, or says \"core-check\".",
           "example": "Set up my vault",
           "needs": [
             "cloud-files"
