@@ -40,7 +40,7 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 .chip{font:inherit;font-size:.9rem;color:inherit;background:var(--tint);border:0;border-radius:20px;padding:6px 12px;margin:0 6px 6px 0;cursor:pointer}
 .card h3 i{font-style:normal;background:var(--tint);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
-#gemini h3{margin:18px 0 0}#gemini>p{margin-bottom:0}.wide{width:100%;margin:4px 0 8px}.card p{margin:8px 0 0}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+.assistant{border-left:8px solid var(--brand)}.assistant>summary b{color:var(--brand);font-size:1.3rem}.assistant[open]{border-color:var(--brand)}.assistant h3{margin:18px 0 0}.check code{white-space:pre-wrap}.check .copy{flex-direction:column;align-items:stretch}#claude{--brand:#d97757}#gemini{--brand:#4285f4}.wide{width:100%;margin:4px 0 8px}.card p{margin:8px 0 0}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
 .copy button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;padding:0 14px}
 #ready{background:var(--tint);border-radius:14px;padding:12px 16px;margin-bottom:10px}#ready[hidden]{display:none}
 </style>
@@ -49,10 +49,46 @@ h3{display:flex;gap:6px;align-items:baseline;margin:0;font-size:.95rem}h3 em{mar
 <main>
 <h1 id="title">Set up your assistant</h1>
 <div class="page on" id="setup">
-<details id="gemini"><summary><b>Using Gemini instead of Claude?</b></summary><p>For age 18+, in the US, with a personal Google account and Keep Activity on. Gemini has no plugins, so there is no automatic update.</p><h3><i>1</i> Add the app</h3><p><a class="go" href="https://gemini.google.com">Open Gemini</a></p><p>On the website, not the phone app: Settings, Connected Apps, then under Custom apps, Add a custom app.</p><p>Paste this address, tap Next, sign in with your family Google account and tap Allow.</p><p class="copy"><code>https://mealie-mcp.tail9df51c.ts.net/mcp</code><button data-copy="https://mealie-mcp.tail9df51c.ts.net/mcp">Copy</button></p><p>Already added it (it may be called Mealie)? Skip this step.</p><p>“The Google redirect URL was rejected” means Teran has to allow your account first: tell him.</p><h3><i>2</i> Try it on your phone</h3><p>In the Gemini app, type @ and pick the app (Gemini only surely uses it when you do), then ask:</p><p class="copy"><code>What is on my meal plan this week?</code><button data-copy="What is on my meal plan this week?">Copy</button></p><h3><i>3</i> Add the two skills (optional)</h3><p>They teach Gemini how we plan and shop. On a computer: open each file below and download it, then on gemini.google.com go to Customize, Skills, Create, Upload.</p><p><a class="go" href="https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/meal-planner/SKILL.md">Meal planner file</a></p><p><a class="go" href="https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/grocery-order/SKILL.md">Grocery order file</a></p></details><p>Do this once, in a web browser signed in to Claude. Then it works in the Claude phone app too.</p><div class="card"><h3><i>1</i> Add the plugin</h3><p><a class="go" href="https://claude.ai/customize/plugins">Open Claude</a></p><p>Tap Add, then Add marketplace, then Add from a repository.</p><p>Paste this and add it:</p><p class="copy"><code>teranlong/family-tools</code><button data-copy="teranlong/family-tools">Copy</button></p><p>Open family-tools and tap Add. A warning that it is unchecked is expected: it is Teran’s.</p><p>Already added the Family tools connector before? Remove it first, or you get every tool twice.</p></div><div class="card"><h3><i>2</i> Connect</h3><p>On Family tools, tap Connect.</p><p>Pick your family Google account and tap Allow.</p></div><div class="card"><h3><i>3</i> Try it</h3><p>Ask your assistant:</p><p class="copy"><code>Plan four dinners for next week</code><button data-copy="Plan four dinners for next week">Copy</button></p></div><button class="go wide" id="done">I have done this: show me what I have</button>
+<p>Which assistant do you use?</p><details class="assistant" id="claude"><summary><b>Claude</b></summary><p>Do this once, in a web browser signed in to Claude. Then it works in the Claude phone app too.</p><div class="card"><h3><i>1</i> Add the plugin</h3><p><a class="go" href="https://claude.ai/customize/plugins">Open Claude</a></p><p>Tap Add, then Add marketplace, then Add from a repository.</p><p>Paste this and add it:</p><p class="copy"><code>teranlong/family-tools</code><button data-copy="teranlong/family-tools">Copy</button></p><p>Open family-tools and tap Add. A warning that it is unchecked is expected: it is Teran’s.</p><p>Already added the Family tools connector before? Remove it first, or you get every tool twice.</p></div><div class="card"><h3><i>2</i> Connect</h3><p>On Family tools, tap Connect.</p><p>Pick your family Google account and tap Allow.</p></div><div class="card"><h3><i>3</i> Try it</h3><p>Ask your assistant:</p><p class="copy"><code>Plan four dinners for next week</code><button data-copy="Plan four dinners for next week">Copy</button></p></div><div class="card check"><h3>✅ Check my setup</h3><p>Paste this to your assistant. It only looks, and answers with a checklist.</p><p class="copy"><code>Check my Family tools setup. Only read: change, add and order nothing.
+Try each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.
+1. Family tools is connected
+2. My meal plan for this week
+3. My shopping list
+4. One of my recipes
+5. Family trips
+6. These skills are installed: Grocery order, Meal planner, Reel to routine, Context plan, What's inside
+7. My grocery store sign-in (only if I order from a Kroger store)
+8. No app, connector or tool is added twice</code><button data-copy="Check my Family tools setup. Only read: change, add and order nothing.
+Try each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.
+1. Family tools is connected
+2. My meal plan for this week
+3. My shopping list
+4. One of my recipes
+5. Family trips
+6. These skills are installed: Grocery order, Meal planner, Reel to routine, Context plan, What's inside
+7. My grocery store sign-in (only if I order from a Kroger store)
+8. No app, connector or tool is added twice">Copy</button></p></div>
 <details class="card"><summary>Skip this unless the plugin fails</summary><p><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Family%20tools&amp;connectorUrl=https%3A%2F%2Fmealie-mcp.tail9df51c.ts.net%2Fmcp">No way to add a plugin? Add just the connector</a>, then Connect and Allow.</p></details><details class="card"><summary>Gym (openGym), if you use it</summary><p><a class="go" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=openGym&amp;connectorUrl=https%3A%2F%2Fopengym.tail9df51c.ts.net%2Fmcp">Add to Claude</a></p><p>It is a second connector. Get your openGym invite first.</p><p>Add it, tap Connect, sign in, and tick what the assistant may see and change.</p></details>
-<h2>Other assistants</h2>
-<details><summary><b>Claude Code only</b></summary><ol><li>/plugin marketplace add teranlong/family-tools</li><li>/plugin install family-tools@family-tools</li><li>/plugin &gt; Marketplaces: turn on auto-update (off by default)</li></ol><p><small>Updates</small> At start-up, once auto-update is on.</p></details>
+<details class="card"><summary>Claude Code only</summary><ol><li>/plugin marketplace add teranlong/family-tools</li><li>/plugin install family-tools@family-tools</li><li>/plugin &gt; Marketplaces: turn on auto-update (off by default)</li></ol><p><small>Updates</small> At start-up, once auto-update is on.</p></details></details><details class="assistant" id="gemini"><summary><b>Gemini</b></summary><p>For age 18+, in the US, with a personal Google account and Keep Activity on. Gemini has no plugins, so there is no automatic update.</p><h3><i>1</i> Add the app</h3><p><a class="go" href="https://gemini.google.com">Open Gemini</a></p><p>On the website, not the phone app: Settings, Connected Apps, then under Custom apps, Add a custom app.</p><p>Paste this address, tap Next, sign in with your family Google account and tap Allow.</p><p class="copy"><code>https://mealie-mcp.tail9df51c.ts.net/mcp</code><button data-copy="https://mealie-mcp.tail9df51c.ts.net/mcp">Copy</button></p><p>Already added it (it may be called Mealie)? Skip this step.</p><p>“The Google redirect URL was rejected” means Teran has to allow your account first: tell him.</p><h3><i>2</i> Try it on your phone</h3><p>In the Gemini app, type @ and pick the app (Gemini only surely uses it when you do), then ask:</p><p class="copy"><code>What is on my meal plan this week?</code><button data-copy="What is on my meal plan this week?">Copy</button></p><h3><i>3</i> Add the two skills (optional)</h3><p>They teach Gemini how we plan and shop. On a computer: open each file below and download it, then on gemini.google.com go to Customize, Skills, Create, Upload.</p><p><a class="go" href="https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/meal-planner/SKILL.md">Meal planner file</a></p><p><a class="go" href="https://github.com/teranlong/family-tools/blob/main/plugins/family-tools/skills/grocery-order/SKILL.md">Grocery order file</a></p><div class="card check"><h3>✅ Check my setup</h3><p>Type @ and pick the app first. Paste this to your assistant. It only looks, and answers with a checklist.</p><p class="copy"><code>Check my Family tools setup. Only read: change, add and order nothing.
+Try each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.
+1. Family tools is connected
+2. My meal plan for this week
+3. My shopping list
+4. One of my recipes
+5. Family trips
+6. These skills are installed: Grocery order, Meal planner
+7. My grocery store sign-in (only if I order from a Kroger store)
+8. No app, connector or tool is added twice</code><button data-copy="Check my Family tools setup. Only read: change, add and order nothing.
+Try each line for real, then answer with just a checklist: ✅ works, ❌ does not (why, and the one thing I should do), ➖ not needed or you cannot tell.
+1. Family tools is connected
+2. My meal plan for this week
+3. My shopping list
+4. One of my recipes
+5. Family trips
+6. These skills are installed: Grocery order, Meal planner
+7. My grocery store sign-in (only if I order from a Kroger store)
+8. No app, connector or tool is added twice">Copy</button></p></div></details>
+<button class="go wide" id="done">I have done this: show me what I have</button>
 </div>
 <div class="page" id="map">
 <div id="ready" hidden><b>✓ Set up.</b> This is what your assistant has.</div>
@@ -120,7 +156,7 @@ for (const chip of document.querySelectorAll('.chip')) {
   })
 }
 if (done || location.hash === '#done') finish()
-if (location.hash === '#gemini') { show('setup'); document.getElementById('gemini').open = true }
+if (location.hash === '#claude' || location.hash === '#gemini') { show('setup'); document.querySelector(location.hash).open = true }
 </script>
 </body>
 </html>
