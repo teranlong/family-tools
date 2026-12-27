@@ -24,8 +24,10 @@ address, and tool names. Changing one costs every user a setup step or breaks th
 **Free to change:** what runs behind an address and where, skills and their wording, new tools, pages, generated folders.
 
 1. **One front door.** One marketplace, one core plugin, one connector (`Family tools`). Only one plugin bundles a connector.
-2. **Addresses are ours and name a role** (`tools.<our domain>`), never a host, a tailnet or a product, so the hosting can move.
-   The current `ts.net` address breaks this and is to be replaced before more people connect.
+2. **Every address a person saves or an app remembers is ours and names a role** (`tools.<our domain>`): connectors, apps, the
+   setup page, sign-in and vendor callbacks. Never a host, a tailnet, a product or a free hosting name, so we can repoint it
+   without anyone noticing. Not yet true of the connector (`ts.net`) or the setup page (`github.io`): replace both before more
+   people connect.
 3. **A new feature is a module in that connector**, not a new connector: its tools, a skill if needed, an entry in `data/apps.json`.
    A third-party app (openGym) goes behind it too, linked once per person, like Kroger.
 4. **Optional means per person, on the server:** unlinked features stay out of the way. No extra install.
