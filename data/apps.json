@@ -1,0 +1,53 @@
+[
+  {
+    "id": "mealie",
+    "icon": "🍲",
+    "title": "Recipes and meals",
+    "name": "Mealie",
+    "runs": "An app we host at home",
+    "what": "Our recipe book, meal plan and shopping lists. It also remembers what you keep at home and what you cannot eat.",
+    "connector": "family-tools",
+    "tools": "rest"
+  },
+  {
+    "id": "kroger",
+    "icon": "🛒",
+    "title": "Grocery cart",
+    "name": "Kroger / Fred Meyer",
+    "runs": "The store’s own service",
+    "what": "Turns a shopping list into a cart. Nothing goes in until you approve it.",
+    "connector": "family-tools",
+    "tools": "^kroger_",
+    "builds_on": "mealie",
+    "optional": true
+  },
+  {
+    "id": "trips",
+    "icon": "✈️",
+    "title": "Trips",
+    "name": "Family Home",
+    "runs": "Our family app",
+    "what": "See and suggest vacation ideas.",
+    "connector": "family-tools",
+    "tools": "^trips?(_|$)"
+  },
+  {
+    "id": "opengym",
+    "icon": "🏋️",
+    "title": "Workouts",
+    "name": "openGym",
+    "runs": "An app we host at home",
+    "what": "Routines, workouts and body weight. Its tools come with the app itself.",
+    "connector": "opengym",
+    "optional": true
+  },
+  {
+    "id": "vault",
+    "icon": "🗂️",
+    "title": "Notes and documents",
+    "name": "Google Drive or OneDrive",
+    "runs": "Your own cloud storage",
+    "what": "One tidy place for notes, documents and decisions.",
+    "connector": "cloud-files"
+  }
+]

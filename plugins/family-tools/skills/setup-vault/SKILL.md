@@ -2,6 +2,7 @@
 name: setup-vault
 description: "Set up a self-organizing notes vault in Google Drive or OneDrive, with rules for where everything goes and a visual plan. Use when the user says \"set up my vault\", wants a home for notes, documents or decisions, asks where something should go, asks to save something, tidy their vault or review their setup, or says \"core-check\"."
 metadata:
+  app: vault
   title: Context plan
   icon: "🗂️"
   example: Set up my vault

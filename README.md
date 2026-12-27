@@ -50,6 +50,10 @@ Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skil
 - Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
 - Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude or openGym.
 
+## Family folder
+For a synced drive (OneDrive or Google Drive): `node scripts/family-folder.mjs "<folder>"`. It rewrites the skills and leaves
+`context/`, the family's own notes, alone. Run it again after a release. Gemini can read Google Drive but not OneDrive.
+
 ## Gemini CLI
 Don't use it: it refuses free individual accounts (`IneligibleTierError`, tried 2026-12) and Google points them to Antigravity.
 

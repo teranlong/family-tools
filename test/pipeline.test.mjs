@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { buildCatalog } from '../scripts/catalog.mjs'
 import { repo, state } from '../scripts/release.mjs'
 import { toolsIn } from '../scripts/sync-tools.mjs'
+import { familyFolder } from '../scripts/family-folder.mjs'
 import { frontmatter } from '../scripts/catalog.mjs'
 
 const SKILL = 'plugins/family-tools/skills/meal-planner/SKILL.md'
@@ -63,4 +64,22 @@ test('the vault plan page parses and every example lands on a real step', () => 
   new Function(html.split('<script>\n')[1].split('</script>')[0])
   const ids = model.ladder.map(r => r.id)
   for (const [label, ...to] of model.examples) for (const id of to) assert.ok(ids.includes(id), `${label}: ${id}`)
+})
+
+test('the family folder is rewritten without touching what the family wrote', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'family-'))
+  try {
+    familyFolder(dir)
+    writeFileSync(join(dir, 'context', 'about-us.md'), 'ours')
+    writeFileSync(join(dir, 'skills', 'meal-planner', 'SKILL.md'), 'old')
+    familyFolder(dir)
+    assert.equal(readFileSync(join(dir, 'context', 'about-us.md'), 'utf8'), 'ours')
+    assert.match(readFileSync(join(dir, 'skills', 'meal-planner', 'SKILL.md'), 'utf8'), /name: meal-planner/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('every tool and skill shows up under an app', () => {
+  const { apps, connectors, plugins } = buildCatalog(repo).catalog
+  assert.equal(apps.flatMap(a => a.tools).length, connectors.flatMap(c => c.tools).length)
+  assert.equal(apps.flatMap(a => a.skills).length, plugins.flatMap(p => p.skills).length)
 })

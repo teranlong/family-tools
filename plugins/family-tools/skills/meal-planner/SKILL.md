@@ -2,6 +2,7 @@
 name: meal-planner
 description: Plan meals in Mealie and build the weekly shopping list. Use when the user says "plan meals", "meal prep", "get my shopping list", or asks about their recipes or meal plan.
 metadata:
+  app: mealie
   title: Meal planner
   icon: "🍲"
   example: Plan four dinners for next week

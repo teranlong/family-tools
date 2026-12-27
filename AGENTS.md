@@ -6,6 +6,7 @@ this repo never runs anything. `README.md` is the home for install, updates and 
 - Change sources only (`plugins/`, `data/`), run `node scripts/check.mjs`, pull request, merge. **Never edit** `catalog.json`, `site/`,
   a version number or `*.release.json`: the release workflow on `main` writes them.
 - Views read `catalog.json` only. A new fact goes into a source file and `scripts/catalog.mjs` first, then into a view.
+- A new app or skill: `data/apps.json` says which app each tool and skill belongs to; the check fails if one has none.
 - Tools changed on the server? `node scripts/sync-tools.mjs`, then fix any skill the check names.
 - **The one link to infrastructure** is the connector's address (`plugins/family-tools/.mcp.json`) and its tool names. A tool renamed
   there can break a skill here: check the skills that name it, in the same sitting.

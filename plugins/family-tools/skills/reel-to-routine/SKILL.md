@@ -2,6 +2,7 @@
 name: reel-to-routine
 description: Turn a workout or mobility video into a list of moves and an openGym routine. Use when the user shares an Instagram reel, TikTok or YouTube workout link and asks what the moves are or wants it saved as a routine.
 metadata:
+  app: opengym
   title: Reel to routine
   icon: "🏋️"
   example: What are the moves in this reel? Save it as a routine

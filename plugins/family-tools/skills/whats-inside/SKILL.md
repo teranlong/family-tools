@@ -2,6 +2,7 @@
 name: whats-inside
 description: Say what the family tools can do and where to read about them. Use when the user asks what you can do for the family, what is in family-tools, how to use it, or asks for the plugin X-ray.
 metadata:
+  app: mealie
   title: What's inside
   icon: "🗺️"
   example: What can the family tools do?

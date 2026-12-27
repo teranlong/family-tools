@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { pluginNames, read, state } from './release.mjs'
 
 const REPO_URL = 'https://github.com/teranlong/family-tools'
-const METADATA = ['title', 'icon', 'example', 'needs']          // required on every skill
+const METADATA = ['app', 'title', 'icon', 'example', 'needs']          // required on every skill
 const OPTIONAL = ['optional', 'tools']
 
 // The subset of YAML that SKILL.md uses: "key: value" lines, and one indented "metadata:" block. Values may be "quoted".
@@ -33,6 +33,7 @@ export function buildCatalog (root) {
   const about = json('data/connectors.json')
   const tools = json('data/tools.json')
   const platforms = json('data/platforms.json')
+  const appList = json('data/apps.json')
   const market = json('.claude-plugin/marketplace.json')
   const connectors = new Map()
   for (const [id, c] of Object.entries(about)) {
@@ -70,7 +71,7 @@ export function buildCatalog (root) {
       const ticked = [...text.matchAll(/`([a-z0-9_-]+)`/g)].map(x => x[1])
       for (const t of new Set(ticked)) if (known.includes(t) && !declared.includes(t)) fail(`mentions ${t}: add it to metadata tools`)
       return {
-        id, title: m.title, icon: m.icon, summary: front.description.slice(0, at).trim(), when: front.description.slice(at + 9).trim(),
+        id, app: m.app, title: m.title, icon: m.icon, summary: front.description.slice(0, at).trim(), when: front.description.slice(at + 9).trim(),
         example: m.example, needs: words(m.needs), optional: m.optional === 'yes', tools: declared,
         uses: ids.filter(other => other !== id && ticked.includes(other)), path, url: `${REPO_URL}/blob/main/${path}`,
       }
@@ -78,6 +79,19 @@ export function buildCatalog (root) {
     return { name, version: meta.version, released: state(root, name).released?.released ?? null, description: meta.description, connectors: Object.keys(servers), skills }
   })
 
-  const catalog = { schema: 1, name: market.name, repo: REPO_URL, plugins, connectors: [...connectors.values()], platforms }
+  // Every skill and every tool belongs to exactly one app, so the app view can never silently leave one out.
+  const apps = appList.map(a => ({ ...a, tools: [], skills: plugins.flatMap(p => p.skills).filter(s => s.app === a.id).map(s => s.id) }))
+  for (const s of plugins.flatMap(p => p.skills)) if (!apps.some(a => a.id === s.app)) errors.push(`${s.path}: app ${s.app} is not in data/apps.json`)
+  for (const c of connectors.values()) {
+    for (const t of c.tools) {
+      const mine = apps.filter(a => a.connector === c.id)
+      const rule = a => appList.find(x => x.id === a.id).tools
+      const app = mine.find(a => rule(a) && rule(a) !== 'rest' && new RegExp(rule(a)).test(t.name)) ?? mine.find(a => rule(a) === 'rest')
+      if (app) app.tools.push(t)
+      else errors.push(`data/apps.json: no app takes the tool ${t.name}`)
+    }
+  }
+
+  const catalog = { schema: 1, name: market.name, repo: REPO_URL, plugins, connectors: [...connectors.values()], apps, platforms }
   return { catalog, errors }
 }
