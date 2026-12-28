@@ -35,6 +35,7 @@
       "gym_log_workout",
       "gym_muscle_balance",
       "gym_preview_session",
+      "gym_read_reel",
       "gym_search_exercises",
       "gym_status",
       "gym_unlink",

@@ -7,7 +7,7 @@ metadata:
   icon: "🏋️"
   example: What are the moves in this reel? Save it as a routine
   needs: family-tools
-  tools: gym_status gym_search_exercises gym_create_routine
+  tools: gym_read_reel gym_status gym_search_exercises gym_create_routine
   optional: "yes"
 ---
 
@@ -17,11 +17,10 @@ metadata:
 Know the person's injuries, equipment and preferences. If their notes or project hold a gym profile or training plan, read it and follow its conventions; otherwise ask, briefly. Never assume one person's limits apply to another.
 
 ## 1. Identify the moves
-- Instagram blocks plain web fetching: open the link in a browser if you have one.
-- Read the caption first (the page's description often has the full text).
-- Check the video frames too, since captions can be vague or missing: pause, seek at even intervals and look at each frame.
-- Say which moves came from the caption and which you judged from the frames.
-- If you cannot open the video, ask for a screen recording or screenshots. Do not guess.
+- Call `gym_read_reel` with the link first. It returns the caption and the creator's comments, and lists what it could not get (there is no transcript).
+- If those name the moves, use them. If not, and you have a browser, open the link and check the video frames: pause at even intervals.
+- Without a browser, ask for a screen recording or screenshots. Do not guess.
+- Say which moves came from the text and which you judged from pictures.
 
 ## 2. Report and adapt
 List each move in one line. Flag any that conflict with their injuries or equipment and give a safer swap.

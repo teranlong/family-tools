@@ -131,6 +131,11 @@
       "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
     },
     {
+      "name": "gym_read_reel",
+      "access": "read",
+      "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
+    },
+    {
       "name": "gym_search_exercises",
       "access": "read",
       "about": "Search openGym's exercise library (the built-in catalogue plus the user's own exercises) by name, muscle or equipment, e.g. \"romanian deadlift\", \"rear delt dumbbell\", \"pull-up bar\"."
