@@ -49,7 +49,7 @@ Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skil
 - Whether a custom app works by voice is not documented; a skill did not make Gemini use it unasked (November).
 - Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude.
 
-## Family folder
+## Family Context folder
 For Google Drive (whether Gemini reads its `.md` files is untested): `node scripts/family-folder.mjs "<My Drive>"`; the
 folder name is `folder` in `data/platforms.json`. It rewrites the index and
 `03-Skills/`, and leaves the family's own `01-Context/` and `02-Playbooks/` alone. Run it again after a release, or after adding a

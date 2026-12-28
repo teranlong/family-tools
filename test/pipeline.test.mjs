@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildCatalog } from '../scripts/catalog.mjs'
@@ -70,13 +70,17 @@ test('the family folder is rewritten without touching what the family wrote', ()
   const dir = mkdtempSync(join(tmpdir(), 'family-'))
   try {
     familyFolder(dir)
-    writeFileSync(join(dir, '01-Context', 'about-us.md'), 'ours')
-    writeFileSync(join(dir, '02-Playbooks', 'packing.md'), '# Packing for a trip\n')
+    writeFileSync(join(dir, '01-Family', 'how-we-like-help.md'), 'ours')
+    writeFileSync(join(dir, '02-Household', 'packing.md'), '# Packing for a trip\n')
+    mkdirSync(join(dir, '05-Trips'))
+    writeFileSync(join(dir, '05-Trips', 'beach.md'), '# Beach trip\n')
     writeFileSync(join(dir, '03-Skills', 'meal-planner', 'SKILL.md'), 'old')
     familyFolder(dir)
-    assert.equal(readFileSync(join(dir, '01-Context', 'about-us.md'), 'utf8'), 'ours')
+    assert.equal(readFileSync(join(dir, '01-Family', 'how-we-like-help.md'), 'utf8'), 'ours')
     assert.match(readFileSync(join(dir, '03-Skills', 'meal-planner', 'SKILL.md'), 'utf8'), /name: meal-planner/)
-    assert.match(readFileSync(join(dir, 'FAMILY-INDEX.md'), 'utf8'), /Packing for a trip \| `02-Playbooks\/packing.md`/)
+    const start = readFileSync(join(dir, '00-Start-here.md'), 'utf8')
+    assert.match(start, /Packing for a trip \| `02-Household\/packing.md`/)
+    assert.match(start, /Beach trip \| `05-Trips\/beach.md`/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
