@@ -5,8 +5,8 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.14",
-      "released": "2026-12-27",
+      "version": "0.3.15",
+      "released": "2026-12-28",
       "description": "Our tools for your assistant. Plan meals in Mealie, set up a notes vault that files itself, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
         "family-tools"
@@ -71,6 +71,7 @@
           ],
           "optional": true,
           "tools": [
+            "gym_read_reel",
             "gym_status",
             "gym_search_exercises",
             "gym_create_routine"
@@ -260,6 +261,11 @@
           "name": "gym_preview_session",
           "access": "read",
           "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
+        },
+        {
+          "name": "gym_read_reel",
+          "access": "read",
+          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
         },
         {
           "name": "gym_search_exercises",
@@ -705,6 +711,11 @@
           "name": "gym_preview_session",
           "access": "read",
           "about": "Preview the session a routine will actually open with — the numbers the user will see after the progression policy and their training history have overridden the routine's own targets."
+        },
+        {
+          "name": "gym_read_reel",
+          "access": "read",
+          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
         },
         {
           "name": "gym_search_exercises",
