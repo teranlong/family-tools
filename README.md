@@ -50,7 +50,8 @@ Sources: [custom apps](https://support.google.com/gemini/answer/17209137), [skil
 - Only `meal-planner` and `grocery-order` are worth uploading: the others need Claude.
 
 ## Family folder
-For Google Drive, which Gemini can read: `node scripts/family-folder.mjs "<My Drive>/_FamilyHub"`. It rewrites the index and
+For Google Drive (whether Gemini reads its `.md` files is untested): `node scripts/family-folder.mjs "<My Drive>"`; the
+folder name is `folder` in `data/platforms.json`. It rewrites the index and
 `03-Skills/`, and leaves the family's own `01-Context/` and `02-Playbooks/` alone. Run it again after a release, or after adding a
 file there. Share the folder as Viewer.
 

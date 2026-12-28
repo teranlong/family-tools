@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the family hub into a synced drive, for assistants that cannot install the plugin.
-//   node scripts/family-folder.mjs "<My Drive>/_FamilyHub"
+//   node scripts/family-folder.mjs "<My Drive>"      (the folder's name is in data/platforms.json, "folder")
 // FAMILY-INDEX.md and 03-Skills/ are rewritten every run. 01-Context/ and 02-Playbooks/ are the family's own: starters are
 // made once and never touched again, and every file in them gets a row in the index.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -11,7 +11,7 @@ import { repo } from './release.mjs'
 
 const STARTERS = {
   '01-Context': {
-    'about-us.md': '# About us\n\n- Who is in the family, by first name:\n- Where we live (city is enough):\n- Who to ask about what:\n',
+    'about-us.md': '# About us\n\n- Who is in the family, by first name:\n- Time zone:\n- Who to ask about what:\n',
     'how-to-help.md': '# How we like to be helped\n\n- Short answers or detail:\n- Things to always ask before doing:\n'
   },
   '02-Playbooks': {
@@ -55,7 +55,7 @@ ${[...apps, ...own].join('\n')}
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (!process.argv[2]) { console.error('usage: node scripts/family-folder.mjs "<folder>"'); process.exit(1) }
-  const target = resolve(process.argv[2])
+  if (!process.argv[2]) { console.error('usage: node scripts/family-folder.mjs "<My Drive>"'); process.exit(1) }
+  const target = resolve(process.argv[2], buildCatalog(repo).catalog.platforms.setup.gemini.folder)
   console.log(`${familyFolder(target)} skills written to ${target}`)
 }

@@ -62,11 +62,11 @@ function geminiSetup (catalog, connector) {
   const skill = id => catalog.plugins.flatMap(p => p.skills).find(s => s.id === id)
   const steps = g.steps.map((step, n) => {
     const lines = step.lines.map(l => `<p>${esc(l)}</p>`)
-    if (step.copy) lines.splice(Math.min(lines.length, 2), 0, copy(step.copy.replace('{{address}}', connector[g.connector].url)))
+    if (step.copy) lines.splice(Math.min(lines.length, 2), 0, copy(step.copy.replace('{{address}}', connector[g.connector].url).replace('{{folder}}', g.folder)))
     const files = (step.skills ?? []).map(id => button(skill(id).url, `${skill(id).title} file`)).join('')
     return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url.replace('{{address}}', encodeURIComponent(connector[g.connector].url)), step.link.text) : ''}${lines.join('')}${files}`
   }).join('')
-  return `<p>${esc(g.intro)}</p>${steps}${checkCard(catalog, g.steps.flatMap(x => x.skills ?? []), 'Type @ and pick the app first. ')}`
+  return `<p>${esc(g.intro.replace('{{folder}}', g.folder))}</p>${steps}${checkCard(catalog, g.steps.flatMap(x => x.skills ?? []), 'Type @ and pick the app first. ')}`
 }
 
 // Tool names and descriptions are written for the assistant; this is the same thing for a person.
