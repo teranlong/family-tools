@@ -18,8 +18,8 @@ Know the person's injuries, equipment and preferences. If their notes or project
 
 ## 1. Identify the moves
 - Call `gym_read_reel` with the link first. It returns the caption and the creator's comments, and lists what it could not get (there is no transcript).
-- If those name the moves, use them. If not, and you have a browser, open the link and check the video frames: pause at even intervals.
-- Without a browser, ask for a screen recording or screenshots. Do not guess.
+- If those name the moves, use them. If not, call it again with `watch=true`: it reads still frames of the video (a few cents, limited per day). Say which moves it was unsure of.
+- If it cannot read the video, ask for a screen recording or screenshots. Do not guess.
 - Say which moves came from the text and which you judged from pictures.
 
 ## 2. Report and adapt

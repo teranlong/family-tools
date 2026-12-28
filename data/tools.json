@@ -132,8 +132,8 @@
     },
     {
       "name": "gym_read_reel",
-      "access": "read",
-      "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
+      "access": "write",
+      "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments."
     },
     {
       "name": "gym_search_exercises",
