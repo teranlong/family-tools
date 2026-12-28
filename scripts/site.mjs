@@ -61,7 +61,7 @@ function geminiSetup (catalog, connector) {
   const g = catalog.platforms.setup.gemini
   const skill = id => catalog.plugins.flatMap(p => p.skills).find(s => s.id === id)
   const steps = g.steps.map((step, n) => {
-    const lines = step.lines.map(l => `<p>${esc(l)}</p>`)
+    const lines = step.lines.map(l => `<p>${esc(l.replaceAll('{{folder}}', g.folder))}</p>`)
     if (step.copy) lines.splice(Math.min(lines.length, 2), 0, copy(step.copy.replace('{{address}}', connector[g.connector].url).replace('{{folder}}', g.folder)))
     const files = (step.skills ?? []).map(id => button(skill(id).url, `${skill(id).title} file`)).join('')
     return `<h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url.replace('{{address}}', encodeURIComponent(connector[g.connector].url)), step.link.text) : ''}${lines.join('')}${files}`
