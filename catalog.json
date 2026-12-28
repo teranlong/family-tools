@@ -887,7 +887,7 @@
           },
           "lines": [
             "Same connection, one extra step. Get your openGym invite and sign in to openGym first.",
-            "Tap the button, sign in, and tick what the assistant may see and change. Then refresh or reconnect Family tools."
+            "Tap the button, sign in, and tick what the assistant may see and change. Then ask: what are my openGym routines? If it says it has no gym tools, remove Family tools and add it again."
           ]
         }
       ],
@@ -915,6 +915,17 @@
             "copy": "What is on my meal plan this week?",
             "lines": [
               "In the Gemini app, type @ and pick the app (Gemini only surely uses it when you do), then ask:"
+            ]
+          },
+          {
+            "title": "Gym (openGym), if you use it",
+            "link": {
+              "text": "Link openGym",
+              "url": "https://tools.teranlong.com/gym/link"
+            },
+            "lines": [
+              "Sign in to openGym first (your invite), then tap the button and allow it. Same connection: nothing else to add.",
+              "In a new Gemini chat ask: what are my openGym routines? No gym tools? Remove Family tools under Connected Apps and add it again."
             ]
           },
           {
