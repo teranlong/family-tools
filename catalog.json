@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "family-tools",
-      "version": "0.3.15",
+      "version": "0.3.16",
       "released": "2026-12-28",
       "description": "Our tools for your assistant. Plan meals in Mealie, set up a notes vault that files itself, fill a Kroger-family cart you approve if one is near you, and see the family's vacation ideas.",
       "connectors": [
@@ -264,8 +264,8 @@
         },
         {
           "name": "gym_read_reel",
-          "access": "read",
-          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
+          "access": "write",
+          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments."
         },
         {
           "name": "gym_search_exercises",
@@ -714,8 +714,8 @@
         },
         {
           "name": "gym_read_reel",
-          "access": "read",
-          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments, and says what it could not get (no transcript, nothing shown on screen)."
+          "access": "write",
+          "about": "Read a workout or mobility video link (Instagram reel, TikTok, YouTube, Facebook) for its moves: returns the caption and the creator's comments."
         },
         {
           "name": "gym_search_exercises",
