@@ -38,7 +38,7 @@ function renderSetup (catalog, connector) {
     return `<div class="card"><h3><i>${n + 1}</i> ${esc(step.title)}</h3>${step.link ? button(step.link.url, step.link.text) : ''}${lines.join('')}</div>`
   }).join('')
   const shut = (title, body) => `<details class="card"><summary>${title}</summary>${body}</details>`
-  const extras = s.extras.map(x => shut(esc(x.title), button(x.link.url, x.link.text) + x.lines.map(l => `<p>${esc(l)}</p>`).join(''))).join('')
+  const extras = s.extras.map(x => shut(esc(x.title), button(x.link.url, x.link.text) + x.lines.map(l => `<p>${esc(l.replaceAll('{{folder}}', s.gemini.folder))}</p>`).join(''))).join('')
   const claude = `<p>${esc(s.intro)}</p>${steps}${checkCard(catalog)}
 ${shut('Skip this unless the plugin fails', `<p><a href="${esc(installLink(connector[s.connector]))}">${esc(s.fallback.text)}</a>, ${esc(s.fallback.after)}</p><p>Box not filled in? Choose Add custom connector and paste this address.</p>${copy(connector[s.connector].url)}`)}${extras}
 ${catalog.platforms.get.map(p => shut(esc(p.title), `<ol>${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${row('Updates', p.updates)}`)).join('')}`
