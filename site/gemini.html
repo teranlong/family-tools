@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Add to Gemini</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f1d1a;--soft:#6d675e;--line:#e2ddd3;--blue:#1a63d8}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#eeece6;--soft:#a39d92;--line:#343330;--blue:#8ab4f8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem}p{color:var(--soft)}a{color:var(--blue)}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--blue);color:var(--bg);font-weight:600;text-decoration:none}
+code{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere;user-select:all}
+button{min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;padding:0 14px}
+</style>
+</head>
+<body>
+<!-- The one "Add to Gemini" landing page: every setup page links here as gemini.html?mcp=<connector address>.
+     A phone hands a tapped gemini.google.com link to the Gemini app, which cannot add a custom app. So this page sends
+     the browser there itself: Android gets a link that names Chrome, everything else is redirected by script. -->
+<main>
+<h1>Add to Gemini</h1>
+<div id="found" hidden>
+<p>Gemini opens a box with the address filled in. Tap <b>Next</b>, sign in, then <b>Allow</b>.</p>
+<p><a class="go" id="go">Open Gemini</a></p>
+<p>No box? In your web browser open gemini.google.com, then Menu, Settings, Connected Apps (maybe under Personal
+Intelligence), Custom apps, Add a custom app, and paste this address:</p>
+<code id="address"></code>
+<button id="copy">Copy</button>
+</div>
+<p id="missing">This link is incomplete. Go back to the setup page and tap Add to Gemini again.</p>
+</main>
+<script>
+const mcp = new URLSearchParams(location.search).get('mcp') || ''
+// our own connectors only, so this page cannot be used to offer someone else's
+let ours = false
+try { const u = new URL(mcp); ours = u.protocol === 'https:' && u.hostname.endsWith('.teranlong.com') && !u.username } catch {}
+if (ours) {
+  const target = 'https://gemini.google.com/customize/connectors?mcp_url=' + encodeURIComponent(mcp)
+  const android = /Android/.test(navigator.userAgent)
+  const go = document.getElementById('go')
+  go.href = android
+    ? target.replace('https://', 'intent://') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(target) + ';end'
+    : target
+  if (android) go.textContent = 'Open Gemini in Chrome'
+  document.getElementById('address').textContent = mcp
+  document.getElementById('copy').addEventListener('click', e => navigator.clipboard?.writeText(mcp).then(() => { e.target.textContent = 'Copied' }, () => {}))
+  document.getElementById('found').hidden = false
+  document.getElementById('missing').hidden = true
+  // Android needs the tap; elsewhere go straight on. replace() keeps Back returning to the setup page.
+  if (!android) location.replace(target)
+}
+</script>
+</body>
+</html>
