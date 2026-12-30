@@ -149,13 +149,13 @@
           "title": "Add the app",
           "link": {
             "text": "Add to Gemini",
-            "url": "https://gemini.google.com/customize/connectors?mcp_url=https%3A%2F%2Ftools.teranlong.com%2Fmcp"
+            "url": "https://setup.teranlong.com/gemini.html?mcp={{address}}"
           },
           "copy": "{{address}}",
           "lines": [
             "Do this once in your phone’s web browser. The Gemini phone app cannot add it, but uses it afterwards.",
-            "The button should open the Add app box with the address filled in: tap Next, sign in with your family Google account and tap Allow.",
-            "No box, or the Gemini app opens? Copy the address, type gemini.google.com into your browser, then Menu, Settings, Connected Apps (maybe under Personal Intelligence), Custom apps, Add a custom app, and paste it.",
+            "The button opens Gemini’s Add app box with the address filled in (on Android, tap Open Gemini in Chrome first): tap Next, sign in with your family Google account and tap Allow.",
+            "No box? Copy the address, type gemini.google.com into your browser, then Menu, Settings, Connected Apps (maybe under Personal Intelligence), Custom apps, Add a custom app, and paste it.",
             "“Already connected” means you are done. “The Google redirect URL was rejected” means Teran has to allow your account first: tell him."
           ]
         },
